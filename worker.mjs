@@ -19,6 +19,10 @@
 // and audio worklets). A missing manifest or an unmapped route fails open: no
 // script-src is sent for that response, with a console note so the gap is
 // observable.
+// A response the assets layer did not make: the site's own /api routes.
+
+import { handleApi, runCleanup } from "./backend/router.mjs";
+
 const cspManifestCache = new WeakMap();
 
 // The site's analytics report through its own Content-Security-Policy. A
@@ -38,6 +42,11 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
   "https://plausible.io",
+  // The flashcard engine: the onnxruntime wasm and its glue .mjs load at
+  // runtime from jsDelivr at the exact lockfile version (lib/ort-pin.ts),
+  // because the wasm file exceeds the per-file deploy limit. The dynamic
+  // import of the .mjs is script-src, the wasm fetch is connect-src.
+  "https://cdn.jsdelivr.net",
 ];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
@@ -157,9 +166,29 @@ export function cacheControlFor(pathname, status) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
-    if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    if (secureUrl) {
+      const headers = new Headers({ Location: secureUrl, "Cache-Control": "public, max-age=3600" });
+      if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: httpsRedirectStatus(request.method), headers });
+    }
+    const url = new URL(request.url);
+    // The site's own backend: sign-in, payments, the metered cloud lane, deck
+    // sync and the contact form. Answers the contract's typed JSON (or a
+    // redirect) under the same security floor as pages, never a stack trace.
+    if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
+      const apiResponse = await handleApi(request, env, ctx);
+      const headers = new Headers(apiResponse.headers);
+      headers.set("Cache-Control", "no-store");
+      headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains; preload");
+      headers.set("X-Content-Type-Options", "nosniff");
+      headers.set("Referrer-Policy", referrerPolicyFor(request.url));
+      headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+      if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
+      if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
+      return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -180,6 +209,7 @@ export default {
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+    if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
@@ -203,5 +233,11 @@ export default {
     }
     const status = permanentRedirectStatus(response.status);
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
+  },
+
+  async scheduled(event, env, ctx) {
+    // Hourly: drop cloud sources and results past their 7 days, expired
+    // sessions, and reservations abandoned mid-call (they never counted).
+    ctx.waitUntil(runCleanup(env));
   },
 };

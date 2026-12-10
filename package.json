@@ -8,18 +8,19 @@
   "scripts": {
     "dev": "next dev",
     "predev": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/emit-static-assets.mjs",
-    "prebuild": "node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/optimize-images.mjs && node scripts/emit-static-assets.mjs",
+    "prebuild": "node scripts/copy-vendor.mjs && node scripts/copy-pdf-assets.mjs && node scripts/prepare-media-assets.mjs && node scripts/optimize-images.mjs && node scripts/emit-static-assets.mjs",
     "build": "next build",
-    "postbuild": "node scripts/flatten-rsc-payloads.mjs && node scripts/generate-csp-manifest.mjs",
+    "postbuild": "node scripts/flatten-rsc-payloads.mjs && node scripts/prune-ort-wasm.mjs && node scripts/generate-csp-manifest.mjs",
     "deploy": "opennextjs-cloudflare build && wrangler deploy",
     "cf-build": "opennextjs-cloudflare build",
     "cf-preview": "opennextjs-cloudflare preview"
   },
   "dependencies": {
+    "@huggingface/transformers": "^4.3.2",
     "@opennextjs/cloudflare": "1.20.16",
     "fflate": "0.8.3",
     "next": "16.4.5",
-    "pdfjs-dist": "6.3.289",
+    "pdfjs-dist": "^6.3.289",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },

@@ -1,0 +1,67 @@
+import { Fragment } from "react";
+import { Container, Section } from "@/components/Layout";
+import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
+import { Rich } from "./rich";
+import type { NativeRouteProps } from "./registry";
+
+/**
+ * The policy pages' shared document layout: the page's head, then its sections
+ * in the approved order as a long read (the kit's page index rides beside it).
+ * Contact and the home carry their own compositions; these four pages share
+ * one honest document shape.
+ */
+export function LegalDoc({ content, config }: NativeRouteProps) {
+  return (
+    <>
+      <SiteHeader
+        brandName={config.brandName}
+        brandLogo={config.brandLogo}
+        nav={config.nav}
+        language={config.language}
+      />
+      <main id="main">
+        <Container className="page-band">
+          <div className="page-head">
+            <h1>{content.h1}</h1>
+            <p className="page-lede"><Rich text={content.heroText} /></p>
+          </div>
+        </Container>
+        {content.sections.map((section) => (
+          <Section key={section.id} id={section.id} title={section.title}>
+            {section.body ? <p><Rich text={section.body} /></p> : null}
+            {section.items?.length ? (
+              <dl className="doc-dl">
+                {section.items.map((item) => (
+                  <Fragment key={item.title}>
+                    <dt>{item.title}</dt>
+                    <dd>
+                      <Rich text={item.body} />
+                    </dd>
+                  </Fragment>
+                ))}
+              </dl>
+            ) : null}
+          </Section>
+        ))}
+        {content.ctas?.length ? (
+          <Container>
+            <p className="page-end-links">
+              {content.ctas.map((cta) => (
+                <a key={cta.label} href={cta.href}>
+                  {cta.label}
+                </a>
+              ))}
+            </p>
+          </Container>
+        ) : null}
+      </main>
+      <SiteFooter
+        brandName={config.brandName}
+        brandLogo={config.brandLogo}
+        footerGroups={config.footerGroups}
+        footerNote={config.footerNote}
+        language={config.language}
+      />
+    </>
+  );
+}

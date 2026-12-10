@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-eaa6787a-a78-ai-flashcard-ma.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_eaa6787a-a78"
 
 [env.preview]
 name = "ai-flashcard-maker-preview"
@@ -41,6 +42,16 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-eaa6787a-a78-ai-flashcard-ma.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_eaa6787a-a78"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "flashcard-maker-db-preview"
+database_id = "90a2469d-425f-4b45-ad70-48557bf53f72"
+migrations_dir = "migrations"
+
+[env.preview.triggers]
+crons = ["0 * * * *"]
 
 [env.production]
 name = "ai-flashcard-maker"
@@ -61,3 +72,13 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-eaa6787a-a78-ai-flashcard-ma.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_eaa6787a-a78"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "flashcard-maker-db"
+database_id = "7b100b62-6f30-4212-89a2-94f29c44323a"
+migrations_dir = "migrations"
+
+[env.production.triggers]
+crons = ["0 * * * *"]
