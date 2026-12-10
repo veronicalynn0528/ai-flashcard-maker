@@ -9,6 +9,7 @@
 import {
   fail, json, nowIso, randomHex, redirectTo, rateLimit, readJsonBody, sessionUser, wantsHtml, HttpError, hmacVerifyHex, hmacSign,
 } from "./util.mjs";
+import { recordPayEvent } from "./events.mjs";
 
 export const PRODUCTS = {
   pro_monthly: { tier: "pro", mode: "subscription", monthly_allowance: 380 },
@@ -87,6 +88,15 @@ async function createCheckout(request, env, user, product) {
   });
   if (!session.url) throw new HttpError(502, "provider_failed");
   if (wantsHtml(request)) return redirectTo(session.url);
+  // checkout_started: the provider's checkout actually exists — never on page
+  // load, and never for a checkout that failed to open (owner-accounts.md).
+  const props = { plan: product, landing: keptPage(url), ref: capture(url, "sfr") };
+  for (const name of ["offer", "variant", "moment"]) {
+    const value = funnelParam(url, name);
+    if (value !== undefined) props[name] = value;
+  }
+  if (request.headers.get("x-shipsite-probe")) props.probe = 1;
+  await recordPayEvent(env, "checkout_started", props);
   return json({ checkout_url: session.url });
 }
 
@@ -215,6 +225,16 @@ async function applyEvent(env, event) {
   const type = String(event.type ?? "");
   const object = event?.data?.object ?? {};
   if (type === "checkout.session.completed") {
+    // checkout_completed: Stripe reports the session paid, right after the
+    // signature and dedupe gates (spec row 221).
+    const props = {
+      plan: object.metadata?.shipsite_tier_id ?? null,
+      amount_usd: typeof object.amount_total === "number" ? object.amount_total / 100 : null,
+    };
+    if (stripeEnv(env).mode === "test") props.test = true;
+    await recordPayEvent(env, "checkout_completed", props);
+  }
+  if (type === "checkout.session.completed") {
     const tierId = object.metadata?.shipsite_tier_id;
     const spec = PRODUCTS[tierId];
     const userId = object.client_reference_id || object.metadata?.shipsite_user_id;
@@ -224,6 +244,17 @@ async function applyEvent(env, event) {
       .prepare("INSERT OR IGNORE INTO purchases (id, user_id, product, provider_ref, status, units_granted, period_start, period_end, created_at) VALUES (?, ?, ?, ?, 'active', ?, NULL, NULL, ?)")
       .bind(`pur_${randomHex(8)}`, userId, tierId, providerRef, spec.credits ?? 0, nowIso())
       .run();
+    // purchase: the plan was actually granted, with the funnel that produced it.
+    const props = {
+      plan: tierId,
+      amount_usd: typeof object.amount_total === "number" ? object.amount_total / 100 : null,
+      offer: object.metadata?.shipsite_offer ?? null,
+      variant: object.metadata?.shipsite_variant ?? null,
+      moment: object.metadata?.shipsite_moment ?? null,
+      ref: object.metadata?.shipsite_ref ?? null,
+    };
+    if (stripeEnv(env).mode === "test") props.test = true;
+    await recordPayEvent(env, "purchase", props);
     return;
   }
   if (type === "invoice.paid") {
@@ -248,6 +279,10 @@ async function applyEvent(env, event) {
   }
   if (type === "charge.refunded" && object.amount_refunded >= object.amount && object.payment_intent) {
     await env.DB.prepare("UPDATE purchases SET status = 'refunded' WHERE provider_ref = ? AND status = 'active'").bind(String(object.payment_intent)).run();
+    await recordPayEvent(env, "refund", {
+      plan: object.metadata?.shipsite_tier_id ?? null,
+      amount_usd: typeof object.amount === "number" ? object.amount / 100 : null,
+    });
   }
 }
 

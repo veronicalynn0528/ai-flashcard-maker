@@ -35,6 +35,7 @@
 // data-experiment and data-variant (lib/experiments.ts applyExperimentAttributes shows the assigned one).
 
 import { createContext, useContext, useEffect, useId, useLayoutEffect, useReducer, useRef, useState } from "react";
+import { track } from "@/lib/shipsite-events";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode, RefObject } from "react";
 
 export type PaywallMoment = "wait" | "limit" | "result" | "export" | "return";
@@ -147,7 +148,15 @@ function useMomentSlot(moment: PaywallMoment, experiment: PaywallExperiment | un
   return mine;
 }
 
-// ---- Marks ----
+/** Reports upgrade_offer_shown once, in the browser, when an offer surface actually renders. */
+function useOfferShown(moment: PaywallMoment, offer: PaywallOffer, showable: boolean): void {
+  const sent = useRef(false);
+  useEffect(() => {
+    if (sent.current || !showable) return;
+    sent.current = true;
+    track("upgrade_offer_shown", { moment, target_tier: offer.tierId });
+  }, [showable, moment, offer.tierId]);
+}
 
 function cardMarks(moment: PaywallMoment, offer: PaywallOffer, marks: Marks): Record<string, string> {
   const out: Record<string, string> = { "data-shipsite-paywall": "", "data-shipsite-moment": moment, "data-shipsite-offer": offer.id };
@@ -227,6 +236,7 @@ export type OfferCardProps = Marks & {
 export function OfferCard({ moment = "result", offer, title, bullets, workaround, headingLevel = 3, ...marks }: OfferCardProps) {
   const mine = useMomentSlot(moment, marks.experiment);
   const titleId = useTitleId();
+  useOfferShown(moment, offer, Boolean(mine && offerIsShowable(offer) && title.trim()));
   if (!mine || !offerIsShowable(offer) || !title.trim()) return null;
   const shown = bullets.map((line) => line.trim()).filter(Boolean).slice(0, 3);
   return (
@@ -282,6 +292,7 @@ export function WaitCompare({ offer, title, freeSeconds, paidSeconds, freeLabel,
   const mine = useMomentSlot("wait", marks.experiment);
   const titleId = useTitleId();
   const [hidden, setHidden] = useState(false);
+  useOfferShown("wait", offer, Boolean(!hidden && mine && offerIsShowable(offer) && title.trim() && waitIsComparable(freeSeconds, paidSeconds)));
   if (hidden || !mine || !offerIsShowable(offer) || !title.trim() || !waitIsComparable(freeSeconds, paidSeconds)) return null;
   const free = freeSeconds as number;
   const paid = paidSeconds as number;
@@ -358,6 +369,7 @@ export type LimitCardProps = Marks & {
 export function LimitCard({ offer, title, limit, freeLabel, paidLabel, unlimitedLabel, workaround, lang, formatValue, id, ...marks }: LimitCardProps) {
   const mine = useMomentSlot("limit", marks.experiment);
   const titleId = useTitleId();
+  useOfferShown("limit", offer, Boolean(mine && offerIsShowable(offer) && title.trim() && allowanceIsComparable(limit) && (limit.paid !== null || unlimitedLabel?.trim())));
   if (!mine || !offerIsShowable(offer) || !title.trim() || !allowanceIsComparable(limit)) return null;
   if (limit.paid === null && !unlimitedLabel?.trim()) return null;
   const say = formatValue ?? ((value: number) => formatAllowance(value, limit.unit, lang));

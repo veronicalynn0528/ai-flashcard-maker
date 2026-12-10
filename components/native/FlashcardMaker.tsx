@@ -14,6 +14,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ORT_WASM_BASE } from "@/lib/ort-pin";
+import { track } from "@/lib/shipsite-events";
 import { uiStringsFor } from "@/lib/ui-strings";
 import {
   bindSources,
@@ -190,7 +191,7 @@ export default function FlashcardMaker({ language }: { language: string }) {
   const [errorText, setErrorText] = useState("");
   const [errorReason, setErrorReason] = useState("");
   const [warnings, setWarnings] = useState<string[]>([]);
-  const [deck, setDeck] = useState<{ name: string; from: string; cards: DeckCard[]; passages: WorkPassage[] } | null>(null);
+  const [deck, setDeck] = useState<{ id: string; name: string; from: string; cards: DeckCard[]; passages: WorkPassage[] } | null>(null);
   const [failedList, setFailedList] = useState<WorkPassage[]>([]);
   const [fileMeta, setFileMeta] = useState<{ name: string; size: number } | null>(null);
   const [readingFile, setReadingFile] = useState(false);
@@ -220,6 +221,18 @@ export default function FlashcardMaker({ language }: { language: string }) {
   const fileRef = useRef<HTMLInputElement | null>(null);
   const workingRef = useRef(false);
   const cancelRef = useRef(false);
+  // The deck's id and the distinct cards the visitor edited in it: the props
+  // deck_confirmed reports (PRD measurement table), so the owner can join
+  // confirm → export / print / study_start per deck.
+  const editedCardsRef = useRef<Set<string>>(new Set());
+
+  const newDeckId = (): string => {
+    try {
+      return `d${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+    } catch {
+      return `d${Date.now().toString(16)}${Math.floor(Math.random() * 0x10000).toString(16).padStart(4, "0")}`;
+    }
+  };
 
   const hasMaterial = notesLen > 0 || fileMeta !== null;
 
@@ -290,6 +303,7 @@ export default function FlashcardMaker({ language }: { language: string }) {
     const token = { cancelled: false };
     setPhase("working");
     setDeck(null);
+    editedCardsRef.current = new Set();
     setErrorText("");
     setErrorReason("");
     setWarnings([]);
@@ -516,7 +530,9 @@ export default function FlashcardMaker({ language }: { language: string }) {
       if (failed.length) warnings.push(fill(t.errorChunkFailed, { count: String(failed.length) }));
       setWarnings(warnings);
       setFailedList(failed);
+      editedCardsRef.current = new Set();
       setDeck({
+        id: newDeckId(),
         name: deckName,
         from: fileUsed ? fill(t.deckFromFile, { name: file ? file.name : "" }) : t.deckFromNotes,
         cards: finalCards,
@@ -574,16 +590,25 @@ export default function FlashcardMaker({ language }: { language: string }) {
 
   // ---- deck operations ----
 
-  const updateCard = (index: number, field: "front" | "back", value: string) =>
-    setDeck((d) => (d ? { ...d, cards: d.cards.map((c, i) => (i === index ? { ...c, [field]: value } : c)) } : d));
+  const markEdited = (index: number) => {
+    const card = deck?.cards[index];
+    if (card) editedCardsRef.current.add(card.id);
+  };
 
-  const deleteCard = (index: number) =>
+  const updateCard = (index: number, field: "front" | "back", value: string) => {
+    markEdited(index);
+    setDeck((d) => (d ? { ...d, cards: d.cards.map((c, i) => (i === index ? { ...c, [field]: value } : c)) } : d));
+  };
+
+  const deleteCard = (index: number) => {
+    markEdited(index);
     setDeck((d) => {
       if (!d) return d;
       setUndoCards([d.cards[index]]);
       setUndoIndex([index]);
       return { ...d, cards: d.cards.filter((_, i) => i !== index) };
     });
+  };
 
   const undoDelete = () =>
     setDeck((d) => {
@@ -610,6 +635,7 @@ export default function FlashcardMaker({ language }: { language: string }) {
 
   const addCard = () => {
     const card: DeckCard = { id: `manual-${Date.now()}`, type: "qa", front: t.newCardPlaceholder, back: "", source: "" };
+    editedCardsRef.current.add(card.id);
     setDeck((d) => (d ? { ...d, cards: [card, ...d.cards] } : d));
     setEditingKey(card.id);
   };
@@ -639,7 +665,8 @@ export default function FlashcardMaker({ language }: { language: string }) {
   const loadDeckById = (id: string) => {
     const found = savedDecks.find((d) => d.id === id);
     if (!found) return;
-    setDeck({ name: found.name, from: t.myDecks, cards: found.cards, passages: [] });
+    editedCardsRef.current = new Set();
+    setDeck({ id: found.id, name: found.name, from: t.myDecks, cards: found.cards, passages: [] });
     setWarnings([]);
     setFailedList([]);
     setConfirmed(false);
@@ -695,6 +722,13 @@ export default function FlashcardMaker({ language }: { language: string }) {
   const confirmDeck = () => {
     setConfirmed(true);
     showToast(t.confirmedDeck);
+    if (deck) {
+      track("deck_confirmed", {
+        deck_id: deck.id,
+        card_count: deck.cards.length,
+        edited_card_count: editedCardsRef.current.size,
+      });
+    }
   };
 
   const discardDeck = () => {
@@ -738,6 +772,7 @@ export default function FlashcardMaker({ language }: { language: string }) {
     w.document.close();
     w.focus();
     w.print();
+    track("print", { deck_id: deck.id, card_count: deck.cards.length });
     showToast(`${t.downloadStarted} · ${t.exportPrint}`);
   };
 
@@ -747,8 +782,12 @@ export default function FlashcardMaker({ language }: { language: string }) {
 
   const openStudy = () => {
     if (!deck) return;
+    const fresh = !study.open;
     const order = deck.cards.map((_, i) => i).sort(() => Math.random() - 0.5);
     setStudy({ open: true, order, position: 0, flipped: false });
+    // study_start: the first time this deck's cards are reviewed — reshuffling
+    // inside an open session is not a new start (PRD measurement table).
+    if (fresh) track("study_start", { deck_id: deck.id, card_count: deck.cards.length });
   };
   const flipStudy = () => setStudy((s) => ({ ...s, flipped: !s.flipped }));
   const stepStudy = (delta: number) =>

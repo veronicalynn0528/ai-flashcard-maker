@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 export type PlanCardData = {
   planId: string;
@@ -37,6 +38,39 @@ export function PlanDecision({
   const t = uiStringsFor(language);
   const [billing, setBilling] = useState<"month" | "year">("month");
 
+  // price_view: fires once, the moment the plan cards actually enter the
+  // viewport (never on page load), with the billing default the visitor first
+  // saw (PRD measurement table).
+  const plansRef = useRef<HTMLDivElement | null>(null);
+  const billingRef = useRef(billing);
+  billingRef.current = billing;
+  const priceSeenRef = useRef(false);
+
+  useEffect(() => {
+    const node = plansRef.current;
+    if (!node || priceSeenRef.current) return;
+    const report = () => {
+      if (priceSeenRef.current) return;
+      priceSeenRef.current = true;
+      track("price_view", { default_billing: billingRef.current });
+    };
+    if (typeof IntersectionObserver === "undefined") {
+      report();
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          report();
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.35 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="plan-decision">
       <div className="plan-toolbar">
@@ -50,7 +84,7 @@ export function PlanDecision({
           </button>
         </div>
       </div>
-      <div className="plans-grid" data-billing={billing}>
+      <div ref={plansRef} className="plans-grid" data-billing={billing}>
         {cards.map((card) => (
           <article
             key={card.planId}

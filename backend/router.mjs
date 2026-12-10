@@ -5,6 +5,7 @@
 import { fail, json, nowIso, rateLimit, sessionUser, HttpError } from "./util.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./auth.mjs";
 import { contact } from "./contact.mjs";
+import { eventsRecord } from "./events.mjs";
 import { deckList, deckCreate, deckUpdate, deckDelete } from "./decks.mjs";
 import { payCheckoutGet, payCheckoutPost, payPortalGet, payPortalPost, payStatus, payPlan, payWebhook, payReturn } from "./pay.mjs";
 import { cloudGeneration, accountOverview } from "./cloud.mjs";
@@ -35,6 +36,7 @@ route("POST", "/api/decks", { auth: true, limit: [30, 60_000] }, deckCreate);
 route("PATCH", "/api/decks/:id", { auth: true, limit: [60, 60_000] }, deckUpdate);
 route("DELETE", "/api/decks/:id", { auth: true, limit: [30, 60_000] }, deckDelete);
 route("POST", "/api/_site/contact", { probeSafe: true, limit: [5, 60 * 60_000] }, contact);
+route("POST", "/api/_site/events", { probeSafe: true, limit: [120, 60_000] }, eventsRecord);
 
 function matchRoute(method, pathname) {
   const exact = routes.get(`${method} ${pathname}`);
@@ -74,13 +76,16 @@ export async function handleApi(request, env, ctx) {
   }
 }
 
-// The hourly cron: drop cloud sources and results past their 7 days, expired
-// sessions, and reservations abandoned mid-call (they never counted).
+// The hourly cron: drop cloud sources and results past their 7 days, event
+// rows past their 90 days, expired sessions, and reservations abandoned
+// mid-call (they never counted).
 export async function runCleanup(env) {
   if (!env.DB) return;
   const now = nowIso();
+  const eventsCutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString();
   await env.DB.batch([
     env.DB.prepare("DELETE FROM cloud_generations WHERE expires_at <= ?").bind(now),
+    env.DB.prepare("DELETE FROM shipsite_events WHERE occurred_at <= ?").bind(eventsCutoff),
     env.DB.prepare("DELETE FROM sessions WHERE expires_at <= ?").bind(now),
     env.DB.prepare("UPDATE metered_usage SET status = 'released' WHERE status = 'reserved' AND created_at <= ?").bind(new Date(Date.now() - 10 * 60 * 1000).toISOString()),
   ]);
