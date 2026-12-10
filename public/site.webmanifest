@@ -1,0 +1,16 @@
+{
+  "name": "AI Flashcard Maker",
+  "short_name": "AI Flashcard Maker",
+  "description": "Turn notes or a text-based PDF into editable flashcards on your device. Review, print, export, or start studying without creating an account.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f2c94c",
+  "theme_color": "#f2c94c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

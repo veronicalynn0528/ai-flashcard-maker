@@ -1,0 +1,100 @@
+{
+  "title": "AI Flashcard Maker Contact – Get Help with Your Deck",
+  "description": "Contact AI Flashcard Maker about tool results, billing, privacy or deletion. Send examples and purchase details through the site's message form.",
+  "h1": "Contact AI Flashcard Maker",
+  "heroText": "Use the form on this page to ask about a card, PDF upload, paid plan, billing, privacy or deletion. Your message goes to the independent owner who runs the site; include a safe example and accurate reply details so the request can be investigated.",
+  "ctas": [
+    {
+      "label": "Write a message",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Return to flashcard maker",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "message-details",
+      "title": "What to include",
+      "body": "Choose the closest subject and include only the details needed to investigate. Do not paste private study material or full payment-card numbers into the form.",
+      "items": [
+        {
+          "title": "A wrong card or PDF upload",
+          "body": "Describe the PDF upload or pasted notes, quote a short safe excerpt, and include the card you received. For a wrong question and answer pair, add the answer you expected and why."
+        },
+        {
+          "title": "Editing, printing or downloading",
+          "body": "If you cannot edit flashcards, reorder a flashcard deck or prepare printable flashcards, name the step that failed. When you download flashcards, copy any error and say whether the deck was saved."
+        },
+        {
+          "title": "A plan or charge",
+          "body": "Name Pro or the credit pack on the [pricing page](/pricing/), give the purchase date and receipt reference, and explain what looks wrong. Never include a full payment-card number."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what you want reviewed, changed or deleted and which purchase or saved message it concerns. Leave source notes out unless a minimal example is necessary."
+        }
+      ]
+    },
+    {
+      "id": "after-you-write",
+      "title": "What happens next",
+      "body": "The site's own backend keeps your message for the owner. These steps explain what helps the request move forward without unnecessary follow-up.",
+      "steps": [
+        {
+          "title": "Your message is received",
+          "body": "The form stores what you send for the independent owner who runs AI Flashcard Maker. Check your reply details before sending."
+        },
+        {
+          "title": "The issue is investigated",
+          "body": "For a tool problem, a small example is more useful than a whole document. The owner may ask for the missing input or expected result before suggesting a fix."
+        },
+        {
+          "title": "You receive a reply",
+          "body": "Replies go to the contact details entered in the form. Accurate details matter most for billing, cancellation and deletion requests."
+        }
+      ]
+    },
+    {
+      "id": "support-limits",
+      "title": "What support cannot cover",
+      "body": "This is support for AI Flashcard Maker only, not official help for another study service or urgent medical, legal or safety matters. The owner also cannot restore a deck that was never saved."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ContactPage",
+        "@id": "https://site.example/contact/#webpage",
+        "url": "https://site.example/contact/",
+        "name": "AI Flashcard Maker Contact – Get Help with Your Deck",
+        "description": "Contact AI Flashcard Maker about tool results, billing, privacy or deletion. Send examples and purchase details through the site's message form.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "about": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "AI Flashcard Maker",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "AI Flashcard Maker",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

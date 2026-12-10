@@ -1,0 +1,243 @@
+{
+  "title": "AI Flashcard Maker Pricing – Free and Pro Plans",
+  "description": "Use the full flashcard maker on your device for free, or choose Pro monthly, Pro annual, or a one-off credit pack for cloud generations.",
+  "h1": "AI Flashcard Maker pricing",
+  "heroText": "Choose the way to make flashcards that fits your study routine, from the complete free tool to paid cloud results. [Try the free tool](/) before deciding.",
+  "ctas": [
+    {
+      "label": "Use the free tool",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Subscribe monthly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "checkout",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Subscribe yearly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pro-annual",
+      "provider": "stripe"
+    },
+    {
+      "label": "Buy credits",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "pack",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans and credit options",
+      "body": "Monthly billing is shown first, with yearly Pro available in the same comparison. Pick the option that matches how often you want cloud results.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0 for the complete tool, including editing, saving, printing, export and study. Use it on your own device with no sign-in. Includes 0 cloud generations."
+        },
+        {
+          "title": "Pro — monthly billing",
+          "body": "Recommended. $5 a month for 380 cloud generations, about $0.013 each. Get results from a stronger cloud model instead of waiting on your device. The allowance resets each month."
+        },
+        {
+          "title": "Pro — yearly billing",
+          "body": "Save 17% against monthly billing: $4.17 a month, billed $50 yearly. Includes 380 cloud generations a month, about $0.011 per generation at full annual use."
+        },
+        {
+          "title": "Credit pack",
+          "body": "For occasional cloud results with nothing to renew. Pay $2.99 once for 95 cloud generations, about $0.031 per generation. The credits never expire."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare the commitments",
+      "body": "The practical differences are where the work happens and what renews. Secure checkout · Cancel anytime.",
+      "table": {
+        "caption": "Practical differences between Free, Pro and the credit pack",
+        "columns": [
+          "Option",
+          "Source-file handling",
+          "Account",
+          "Billing commitment"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Free",
+              "Stays on your device",
+              "No sign-in",
+              "None"
+            ],
+            "status": "working",
+            "recordKey": "plan-free",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Pro monthly",
+              "Sent to the site’s server for cloud generation",
+              "Sign-in comes with buying",
+              "Renews monthly until cancelled"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro-monthly",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "Sent to the site’s server for cloud generation",
+              "Sign-in comes with buying",
+              "Renews yearly until cancelled"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro-yearly",
+            "observedAt": "2026-12-10"
+          },
+          {
+            "cells": [
+              "Credit pack",
+              "Sent to the site’s server for cloud generation",
+              "Sign-in comes with buying",
+              "One payment; no renewal"
+            ],
+            "status": "working",
+            "recordKey": "plan-credit-pack",
+            "observedAt": "2026-12-10"
+          }
+        ],
+        "lastCheckedAt": "2026-12-10"
+      }
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Answers about allowance resets, cancellation, refunds and checkout records."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What happens when my Pro allowance is used up?",
+      "answer": "Cloud generation pauses until the next monthly reset. You can buy a credit pack for more cloud use or continue with the free device tool."
+    },
+    {
+      "question": "How do I cancel Pro, and what do I keep?",
+      "answer": "You can cancel anytime. Pro remains available through the end of the paid period and does not renew afterwards. Credits from a separate pack remain available because they never expire."
+    },
+    {
+      "question": "Can I get a refund?",
+      "answer": "The [refund policy](/refund/) explains eligibility, how to make a request and when an approved refund is returned. Include the purchase email and receipt so the payment can be found."
+    },
+    {
+      "question": "What will checkout charge and record?",
+      "answer": "The hosted checkout shows any tax before you pay. Card details are handled by the payment provider and are not stored by AI Flashcard Maker. The [privacy policy](/privacy/) explains purchase records."
+    },
+    {
+      "question": "Where can I get billing help?",
+      "answer": "Use the [contact form](/contact/) with your plan, purchase date, receipt and a description of the problem. Never include a full card number or security code."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/pricing/#software",
+        "name": "AI Flashcard Maker",
+        "url": "https://site.example/pricing/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any modern web browser",
+        "author": {
+          "@type": "Organization",
+          "name": "AI Flashcard Maker"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0.00",
+            "priceCurrency": "USD",
+            "description": "The complete tool on your own device with 0 cloud generations."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "5.00",
+            "priceCurrency": "USD",
+            "description": "Monthly billing with 380 cloud generations a month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "50.00",
+            "priceCurrency": "USD",
+            "description": "Yearly billing with 380 cloud generations a month."
+          },
+          {
+            "@type": "Offer",
+            "name": "Credit pack",
+            "price": "2.99",
+            "priceCurrency": "USD",
+            "description": "95 cloud generations once that never expire."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/pricing/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What happens when my Pro allowance is used up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cloud generation pauses until the next monthly reset. You can buy a credit pack for more cloud use or continue with the free device tool."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I cancel Pro, and what do I keep?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can cancel anytime. Pro remains available through the end of the paid period and does not renew afterwards. Credits from a separate pack remain available because they never expire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I get a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The refund policy explains eligibility, how to make a request and when an approved refund is returned. Include the purchase email and receipt so the payment can be found."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What will checkout charge and record?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The hosted checkout shows any tax before you pay. Card details are handled by the payment provider and are not stored by AI Flashcard Maker. The privacy policy explains purchase records."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where can I get billing help?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the contact form with your plan, purchase date, receipt and a description of the problem. Never include a full card number or security code."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

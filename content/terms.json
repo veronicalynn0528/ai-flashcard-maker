@@ -1,0 +1,107 @@
+{
+  "title": "AI Flashcard Maker Terms of Use",
+  "description": "Read the rules for using AI Flashcard Maker, including source material, generated cards, paid plans, acceptable use, availability and responsibility for checking results.",
+  "h1": "Terms of use",
+  "heroText": "These terms apply when you use AI Flashcard Maker, save or export cards, contact the owner or buy a plan. By using the service, you agree to use material you are entitled to process and to check generated cards before relying on them.",
+  "ctas": [
+    {
+      "label": "View plans",
+      "href": "/pricing/",
+      "primary": true
+    },
+    {
+      "label": "Ask a terms question",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "using-service",
+      "title": "Using the service",
+      "body": "AI Flashcard Maker is an independent site run by its owner and is not affiliated with third-party study services it may mention. The tool turns supplied study material into editable cards for personal learning or teaching.",
+      "items": [
+        {
+          "title": "Your eligibility",
+          "body": "Use the service only if you can enter a binding agreement where you live. If you use it for an organization, you must be allowed to accept these terms for it."
+        },
+        {
+          "title": "Material you supply",
+          "body": "You retain your rights in notes and files you provide. Do not submit material you lack permission to process or another person's private information without authorization."
+        },
+        {
+          "title": "Acceptable use",
+          "body": "Do not break the law, interfere with the service, probe accounts without permission, distribute malicious code or use generated cards to facilitate harm."
+        }
+      ]
+    },
+    {
+      "id": "checking-cards",
+      "title": "Cards need checking",
+      "body": "Generated question-and-answer and term-definition cards can be incomplete, ambiguous or wrong. Source links help you inspect the basis of a card, but they do not replace your own review.",
+      "items": [
+        {
+          "title": "Study and teaching",
+          "body": "Check wording, answers and source context before studying, sharing, printing or assessing others. Edit or remove a card that does not represent the source accurately."
+        },
+        {
+          "title": "Important decisions",
+          "body": "Do not treat generated cards as medical, legal, financial or other professional advice. Use a qualified professional and authoritative material for consequential decisions."
+        }
+      ]
+    },
+    {
+      "id": "plans-changes",
+      "title": "Paid plans and changes",
+      "body": "Current prices, cloud allowances and billing periods appear on the [pricing page](/pricing/) and at checkout. The [refund policy](/refund/) explains cancellation and payment requests; mandatory consumer rights remain unaffected."
+    },
+    {
+      "id": "availability-liability",
+      "title": "Availability and liability",
+      "body": "Features may change as the tool is maintained, and uninterrupted availability is not guaranteed. To the extent permitted by law, the owner is not liable for indirect loss arising from reliance on a generated card; nothing excludes liability that cannot lawfully be excluded.",
+      "items": [
+        {
+          "title": "Your saved work",
+          "body": "Keep any copies or exports you need. Clearing browser data, changing devices or losing access to an account can affect whether saved work remains available."
+        },
+        {
+          "title": "Privacy and questions",
+          "body": "The [privacy policy](/privacy/) explains data handling. Use the contact form when you need clarification about these terms or a specific use of the service."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/terms/#webpage",
+        "url": "https://site.example/terms/",
+        "name": "AI Flashcard Maker Terms of Use",
+        "description": "Read the rules for using AI Flashcard Maker, including source material, generated cards, paid plans, acceptable use, availability and responsibility for checking results.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "about": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "AI Flashcard Maker",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "AI Flashcard Maker",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

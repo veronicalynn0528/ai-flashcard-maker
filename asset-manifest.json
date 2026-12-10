@@ -1,0 +1,9 @@
+{
+  "available": [
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-pro-monthly.svg",
+    "/images/entities/plan-pro-yearly.svg",
+    "/images/entities/plan-credit-pack.svg"
+  ],
+  "missing": []
+}

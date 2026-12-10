@@ -1,0 +1,92 @@
+{
+  "title": "AI Flashcard Maker Refund Policy",
+  "description": "Read how to ask AI Flashcard Maker about Pro cancellations, subscription refunds, credit packs and incorrect charges without sending payment-card details.",
+  "h1": "Refund policy",
+  "heroText": "Use this policy before asking about a Pro renewal, subscription refund or credit pack. Requests are reviewed from receipt and usage details; nothing here removes rights that applicable consumer law gives you.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Review plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancel-pro",
+      "title": "Cancel a Pro renewal",
+      "body": "You can ask to cancel Pro at any time through the contact form. Include the purchase details and receipt reference; cancellation stops future renewals once confirmed and does not automatically reverse a payment already taken."
+    },
+    {
+      "id": "refund-request",
+      "title": "Request a refund",
+      "body": "Refund requests are considered individually rather than approved automatically. A clear record helps the owner distinguish a technical failure, an accidental purchase and a charge you do not recognize.",
+      "steps": [
+        {
+          "title": "Gather the purchase record",
+          "body": "Find the purchase date, plan name, amount and receipt reference. Never include a full payment-card number, password or security code."
+        },
+        {
+          "title": "Explain the requested outcome",
+          "body": "Use the contact form to say whether you want a cancellation, refund or charge investigation. Describe any failed generation and include a safe example when relevant."
+        },
+        {
+          "title": "Wait for the review",
+          "body": "The owner checks the purchase, payment status and paid generations already used, then replies with the outcome and any next step. Applicable consumer rights still apply."
+        }
+      ]
+    },
+    {
+      "id": "packs-charges",
+      "title": "Credit packs and charge problems",
+      "body": "Credit packs are one-time purchases and do not renew. For a missing pack, duplicate charge or incorrect amount, provide the relevant receipt references and dates so the transactions can be compared.",
+      "items": [
+        {
+          "title": "Keep source material private",
+          "body": "A billing review normally needs transaction details, not your study notes. Share a minimal input example only when a paid-generation fault cannot be investigated without it."
+        },
+        {
+          "title": "Related purchase rules",
+          "body": "The [terms of use](/terms/) cover acceptable use, generated-card checking and general service responsibilities beyond payments."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/refund/#webpage",
+        "url": "https://site.example/refund/",
+        "name": "AI Flashcard Maker Refund Policy",
+        "description": "Read how to ask AI Flashcard Maker about Pro cancellations, subscription refunds, credit packs and incorrect charges without sending payment-card details.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "about": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "AI Flashcard Maker",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "AI Flashcard Maker",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}
