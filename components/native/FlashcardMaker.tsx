@@ -13,6 +13,7 @@
 // control renders anywhere — the paid options are a link to the pricing page.
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ORT_WASM_BASE } from "@/lib/ort-pin";
 import { uiStringsFor } from "@/lib/ui-strings";
 import {
   bindSources,

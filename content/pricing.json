@@ -8,30 +8,6 @@
       "label": "Use the free tool",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Subscribe monthly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Subscribe yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Buy credits",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pack",
-      "provider": "stripe"
     }
   ],
   "sections": [

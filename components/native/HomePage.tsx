@@ -80,12 +80,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader
-        brandName={config.brandName}
-        brandLogo={config.brandLogo}
-        nav={config.nav}
-        language={config.language}
-      />
+      <SiteHeader config={config} />
       <main id="main">
         <Container className="hero">
           <div className="hero-grid">
@@ -111,13 +106,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         ))}
         {closingIndex < 0 ? faqBlock : null}
       </main>
-      <SiteFooter
-        brandName={config.brandName}
-        brandLogo={config.brandLogo}
-        footerGroups={config.footerGroups}
-        footerNote={config.footerNote}
-        language={config.language}
-      />
+      <SiteFooter config={config} />
     </>
   );
 }

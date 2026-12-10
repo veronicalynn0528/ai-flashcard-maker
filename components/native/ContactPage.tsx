@@ -50,12 +50,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader
-        brandName={config.brandName}
-        brandLogo={config.brandLogo}
-        nav={config.nav}
-        language={config.language}
-      />
+      <SiteHeader config={config} />
       <main id="main">
         <Container className="page-band">
           <div className="page-head">
@@ -80,13 +75,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           </Container>
         ) : null}
       </main>
-      <SiteFooter
-        brandName={config.brandName}
-        brandLogo={config.brandLogo}
-        footerGroups={config.footerGroups}
-        footerNote={config.footerNote}
-        language={config.language}
-      />
+      <SiteFooter config={config} />
     </>
   );
 }

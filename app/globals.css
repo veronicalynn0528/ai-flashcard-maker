@@ -253,7 +253,8 @@ p {
   white-space: nowrap;
 }
 
-.brand-mark {
+.brand-mark,
+.brand-logo {
   width: 28px;
   height: 28px;
   flex: none;
@@ -426,7 +427,8 @@ p {
   text-decoration: none;
 }
 
-.site-footer-brand .brand-mark {
+.site-footer-brand .brand-mark,
+.site-footer-brand .brand-logo {
   filter: invert(1) hue-rotate(180deg) saturate(0);
   background: var(--background);
   border-radius: 6px;

@@ -9,34 +9,31 @@
 // anywhere (owner-accounts.md), so the header's right end is the tool CTA.
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { uiStringsFor } from "@/lib/ui-strings";
+import type { SiteConfig } from "@/lib/site-config";
 
 export type ChromeNavLink = { label: string; href: string };
 export type ChromeFooterGroup = { title: string; links: ChromeNavLink[] };
 
-export type SiteChromeConfig = {
-  brandName?: string | null;
-  brandLogo?: string | null;
-  nav?: ChromeNavLink[];
-  footerGroups?: ChromeFooterGroup[];
-  footerNote?: string | null;
-  language: string;
+export type SiteChromeProps = {
+  config: SiteConfig;
+  /** Optional override for tests and static shells; the header itself reads usePathname. */
+  currentPath?: string;
 };
 
 function LogoMark({ src }: { src: string }) {
-  return <img src={src} width={32} height={32} alt="" aria-hidden="true" className="brand-mark" />;
+  return <img src={src} width={32} height={32} alt="" aria-hidden="true" className="brand-logo" />;
 }
 
-export function SiteHeader({ brandName, brandLogo, nav, language }: SiteChromeConfig) {
-  const t = uiStringsFor(language);
-  const name = brandName ?? "";
-  const links = nav ?? [];
+export function SiteHeader({ config, currentPath }: SiteChromeProps) {
+  const t = uiStringsFor(config.language);
+  const name = config.brandName ?? "";
+  const brandLogo = config.brandLogo ?? null;
+  const links = config.nav ?? [];
+  const pathname = usePathname();
+  const path = currentPath ?? pathname ?? "";
   const [open, setOpen] = useState(false);
-  const [path, setPath] = useState<string>("");
-
-  useEffect(() => {
-    setPath(window.location.pathname);
-  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -110,10 +107,11 @@ export function SiteHeader({ brandName, brandLogo, nav, language }: SiteChromeCo
   );
 }
 
-export function SiteFooter({ brandName, brandLogo, footerGroups, footerNote, language }: SiteChromeConfig) {
-  const t = uiStringsFor(language);
-  const name = brandName ?? "";
-  const groups = footerGroups ?? [];
+export function SiteFooter({ config }: SiteChromeProps) {
+  const t = uiStringsFor(config.language);
+  const name = config.brandName ?? "";
+  const brandLogo = config.brandLogo ?? null;
+  const groups = config.footerGroups ?? [];
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
@@ -122,7 +120,7 @@ export function SiteFooter({ brandName, brandLogo, footerGroups, footerNote, lan
             {brandLogo ? <LogoMark src={brandLogo} /> : null}
             <span className="brand-word">{name}</span>
           </a>
-          {footerNote ? <p className="site-footer-note">{footerNote}</p> : null}
+          {config.footerNote ? <p className="site-footer-note">{config.footerNote}</p> : null}
         </div>
         {groups.map((group) => (
           <nav className="site-footer-group" key={group.title} aria-label={group.title}>
