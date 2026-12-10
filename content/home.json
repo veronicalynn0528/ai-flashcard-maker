@@ -1,0 +1,216 @@
+{
+  "title": "AI Flashcard Maker – Free, No Sign-Up",
+  "description": "Turn notes or a text-based PDF into editable, source-linked flashcards free on your device. No sign-up; review, print, export, or study your deck.",
+  "h1": "AI Flashcard Maker",
+  "heroText": "AI Flashcard Maker turns pasted English notes or a text-based PDF into a flashcard deck. Free use runs on your own device with no sign-up and no daily count, so you can turn study materials into cards without creating an account.",
+  "ctas": [
+    {
+      "label": "Make my flashcards",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See example cards",
+      "href": "/#examples",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Make your flashcards",
+      "body": "Four steps take you from source text to a deck you can use. When you want results from a stronger cloud model, [compare the paid options](/pricing/).",
+      "steps": [
+        {
+          "title": "Add your material",
+          "body": "Paste English notes or add a text-based PDF. Longer material is handled in smaller passages so you can follow progress while the deck is being prepared."
+        },
+        {
+          "title": "Get useful first drafts",
+          "body": "The tool turns important statements into question and answer cards and pulls out key terms for definition cards. Every proposed card points back to the passage it came from."
+        },
+        {
+          "title": "Review the deck",
+          "body": "Edit flashcards where wording is unclear, reorder them to match your course, and merge or remove duplicate cards. Checking the source passage helps you catch a missing qualification before study."
+        },
+        {
+          "title": "Keep the result",
+          "body": "Save the deck on this device so a later visit can continue from the cards you already checked. You can return to your work instead of rebuilding it from the same notes."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "See example cards",
+      "body": "These examples use one biology note to show the relationship between a source passage, a draft card and a checked deck.",
+      "items": [
+        {
+          "title": "Source passage",
+          "body": "Mitochondria are membrane-bound organelles that produce much of a cell’s usable energy. They have their own DNA, which is separate from the DNA stored in the nucleus."
+        },
+        {
+          "title": "Question and answer",
+          "body": "Front: Which organelle produces much of a cell’s usable energy? Back: Mitochondria. The source link returns to the sentence about energy, letting you verify the answer in context."
+        },
+        {
+          "title": "Key term",
+          "body": "Front: Mitochondrial DNA. Back: DNA found in mitochondria, separate from nuclear DNA. This definition uses the passage’s own distinction instead of adding detail that your notes did not provide."
+        },
+        {
+          "title": "Duplicate cleanup",
+          "body": "If another card asks “What creates cellular energy?”, it may overlap with the first question. Compare both, keep the clearer wording and merge any useful detail before removing the duplicate."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "Know the limits",
+      "body": "A first draft still needs your judgment. These boundaries explain what the tool accepts and where each kind of processing happens.",
+      "items": [
+        {
+          "title": "Text, not scans",
+          "body": "Scanned PDFs, images, audio, video and PowerPoint slides are not supported inputs. A text-based PDF has selectable words; a scanned page needs transcription before this version can use it."
+        },
+        {
+          "title": "Device constraints",
+          "body": "Free generation speed depends on your hardware and the material’s length. The first use may also require a model download; keep the page open while progress advances."
+        },
+        {
+          "title": "Accuracy check",
+          "body": "Automatic cards can omit context, choose a minor detail or phrase an answer badly. Compare important cards with your course material, especially dates, exceptions and definitions, before using the deck for revision."
+        },
+        {
+          "title": "Two privacy paths",
+          "body": "The free file never leaves your device because free generation runs locally. Cloud generation sends your input to the site’s server. Read the [privacy policy](/privacy/) and [cookie policy](/cookies/)."
+        }
+      ]
+    },
+    {
+      "id": "use-cases",
+      "title": "Ways to use your deck",
+      "body": "Once the wording is checked, the same deck can support several study routines. Choose the destination that matches how you plan to revisit the material.",
+      "items": [
+        {
+          "title": "Prepare for an exam",
+          "body": "Turn chapter notes into a deck for short recall sessions. Return to uncertain cards rather than rereading every page, and use the source links when an answer needs context."
+        },
+        {
+          "title": "Build a course glossary",
+          "body": "Collect definitions from each week’s study materials and keep the wording consistent across topics. A growing glossary gives you review cards for vocabulary checks before a seminar or test."
+        },
+        {
+          "title": "Study away from a screen",
+          "body": "Print the checked deck as printable flashcards for a commute, a classroom revision session or a desk without notifications. Paper also makes it easy to annotate a difficult answer by hand."
+        },
+        {
+          "title": "Continue in another app",
+          "body": "Use Anki export to take the deck into a separate study routine. The [official Anki overview](https://apps.ankiweb.net/) and its [review manual](https://docs.ankiweb.net/manual/background) explain recall-based scheduling, one approach to spaced repetition."
+        }
+      ]
+    },
+    {
+      "id": "make-cards",
+      "title": "Make your deck now",
+      "body": "[Make my flashcards](/) from your notes, then check the first cards against the source."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will using AI Flashcard Maker guarantee better grades?",
+      "answer": "No. The tool can reduce the manual work of drafting cards, but it cannot guarantee understanding, recall or exam results. Your material, checking and study habits still matter."
+    },
+    {
+      "question": "What happens if I clear my browser data?",
+      "answer": "Clearing this site’s browser data can remove decks saved only on that device. Export an important deck before clearing storage or changing devices so you have a separate copy to restore later."
+    },
+    {
+      "question": "Can I use class materials I did not write?",
+      "answer": "Use material only when you own it or have permission to process it. The [terms of use](/terms/) set the acceptable-use boundary; the tool does not check whether you have rights to an uploaded document."
+    },
+    {
+      "question": "Does it support languages other than English?",
+      "answer": "This version is designed for English input. It does not promise reliable card generation from other languages, even when some words in those materials overlap with English."
+    },
+    {
+      "question": "How do I report a wrong card or unreadable file?",
+      "answer": "Use the [contact form](/contact/) and include the material type, the text or card that caused the problem, what you expected and any error message. Do not send passwords, payment details or unrelated personal information."
+    },
+    {
+      "question": "Is AI Flashcard Maker affiliated with Anki?",
+      "answer": "No. AI Flashcard Maker is an independent site run by its owner and is not affiliated with or endorsed by Anki or any other brand mentioned on the site."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#software",
+        "name": "AI Flashcard Maker",
+        "url": "https://site.example/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Any modern web browser",
+        "description": "Turn pasted English notes or a text-based PDF into source-linked flashcards on your device.",
+        "isAccessibleForFree": true,
+        "author": {
+          "@type": "Organization",
+          "name": "AI Flashcard Maker"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will using AI Flashcard Maker guarantee better grades?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool can reduce the manual work of drafting cards, but it cannot guarantee understanding, recall or exam results. Your material, checking and study habits still matter."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I clear my browser data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clearing this site’s browser data can remove decks saved only on that device. Export an important deck before clearing storage or changing devices so you have a separate copy to restore later."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use class materials I did not write?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use material only when you own it or have permission to process it. The terms of use set the acceptable-use boundary; the tool does not check whether you have rights to an uploaded document."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it support languages other than English?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "This version is designed for English input. It does not promise reliable card generation from other languages, even when some words in those materials overlap with English."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I report a wrong card or unreadable file?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Use the contact form and include the material type, the text or card that caused the problem, what you expected and any error message. Do not send passwords, payment details or unrelated personal information."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is AI Flashcard Maker affiliated with Anki?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. AI Flashcard Maker is an independent site run by its owner and is not affiliated with or endorsed by Anki or any other brand mentioned on the site."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

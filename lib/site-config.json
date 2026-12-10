@@ -1,0 +1,820 @@
+{
+  "title": "AI Flashcard Maker – Free, No Sign-Up",
+  "description": "Turn notes or a text-based PDF into editable flashcards on your device. Review, print, export, or start studying without creating an account.",
+  "brandName": "AI Flashcard Maker",
+  "domain": "ai-flashcard-maker.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI Flashcard Maker – Free, No Sign-Up",
+    "description": "Turn notes or a text-based PDF into editable, source-linked flashcards free on your device. No sign-up; review, print, export, or study your deck.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "AI Flashcard Maker",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:48e5ef1756fe92e586a53b0eed8222e4815e0d3bbc794c27b3987e6aab36b2ea",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "AI Flashcard Maker Pricing – Free and Pro Plans",
+    "description": "Use the full flashcard maker on your device for free, or choose Pro monthly, Pro annual, or a one-off credit pack for cloud generations.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "5291dbb28f741d6f3440caf6ad665627721458c29e9407039eace8efe2fd54b6",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:3df5f8b74ac6ce843a7911b0ea1909137a0b5f05ad86bcf1770450fad267a797",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "AI Flashcard Maker Contact – Get Help with Your Deck",
+    "description": "Contact AI Flashcard Maker about tool results, billing, privacy or deletion. Send examples and purchase details through the site's message form.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "AI Flashcard Maker Contact – Get Help with Your Deck",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:85dfa2b6bd774435fafd4a8219d21b67762ea234b892fd7107de385da5b16bf1",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "AI Flashcard Maker Privacy Policy",
+    "description": "Read how AI Flashcard Maker handles notes, PDF uploads, cloud generations, contact messages and purchases, plus the choices and requests available to you.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "AI Flashcard Maker Privacy Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a5b3e5874ee18f852da8a6726251faaf9c16662ee01d2071932f7eafe2e186d9",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "AI Flashcard Maker Terms of Use",
+    "description": "Read the rules for using AI Flashcard Maker, including source material, generated cards, paid plans, acceptable use, availability and responsibility for checking results.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "AI Flashcard Maker Terms of Use",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0ad328dd37f1cce4a45da47bcada7fd3afd3e6a06446de30171ed961f73fb28a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "AI Flashcard Maker Cookie Policy",
+    "description": "Learn how AI Flashcard Maker uses essential cookies and browser storage for saved decks, sign-in, security and checkout, and how to manage them.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "AI Flashcard Maker Cookie Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:f93d82c7f848bf2cb6406e8044ea93b9fdf34512030424aef654ca8f5589a1a8",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "AI Flashcard Maker Refund Policy",
+    "description": "Read how to ask AI Flashcard Maker about Pro cancellations, subscription refunds, credit packs and incorrect charges without sending payment-card details.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "AI Flashcard Maker Refund Policy",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:4950cd527342887576e892e1bce75017c83c8e428e29baff49e2af150462dc38",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-10"
+  }
+],
+  "nav": [
+  {
+    "label": "Flashcard Maker",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#f2c94c",
+  "surface": "#ffffff",
+  "text": "#18201b",
+  "accent": "#075e4b",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A source-to-card workbench for the home task and a separate",
+  "navigationModel": "A two-destination header for the tool and pricing, with supp",
+  "heroComposition": "A short statement supports a dominant working tool; the chec",
+  "radiusFamily": "Mostly square index-card geometry with one 22px stepped corn",
+  "buttonGeometry": "Solid rectangular dark-green buttons with a firm border and",
+  "surfaceTreatment": "White work surfaces sit directly on the marigold field with",
+  "backgroundTexture": "None; only the functional source-thread connector and card-c",
+  "dataDisplay": "Every card exposes Front, Back and Source in that order; pro",
+  "iconLanguage": "Single-weight angular line icons with square joins and one o",
+  "sectionSequence": [
+    "material-input-and-live-deck",
+    "four-stage-method",
+    "source-to-card-example",
+    "accuracy-format-device-and-privacy-limits",
+    "study-print-glossary-and-export-destinations",
+    "return-to-tool",
+    "questions"
+  ],
+  "density": "compact",
+  "motion": "responsive",
+  "motionMotifs": [
+    "source thread draws once from passage to card on real comple",
+    "new cards settle into the deck with a short vertical stagger",
+    "progress advances only from actual download and chunk events"
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 650,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1440,
+  "colors": {
+    "background": "#f2c94c",
+    "surface": "#ffffff",
+    "text": "#18201b",
+    "accent": "#075e4b",
+    "secondary": "#dcebe3",
+    "gradient": {
+      "angle": 165,
+      "from": "#d6bc4c",
+      "to": "#aca94c"
+    },
+    "font": "'Atkinson Hyperlegible', Arial, sans-serif",
+    "headingFont": "'Bricolage Grotesque', Arial, sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "A compact editorial statement attached to the task surface,",
+    "tool": "The dominant white workbench with the source thread as its o",
+    "cards": "Flat white index-card slabs with one cut corner, clear inter",
+    "actions": "Dark-green filled primary actions and bordered secondary act"
+  },
+  "aestheticDirection": "marigold source thread",
+  "customDialect": {
+    "space": {
+      "related": 0.85,
+      "group": 1,
+      "section": 1.2
+    },
+    "headingTracking": "-0.02em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.7,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your notes can ask the questions.",
+    "lede": "Paste English notes or a text-based PDF to draft, check, print, export, and study source-linked flashcards free on your device."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "variant": "marigold tool stage with the source thread entering the work",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "hero",
+                "variant": "compact brand statement and one-sentence orientation, never",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "collapse": "stack",
+            "children": [
+              {
+                "type": "tool",
+                "variant": "dominant white source-to-deck workbench with material input,",
+                "label": "AI Flashcard Maker",
+                "emphasis": "lead",
+                "capability": "flashcard-maker",
+                "motion": "on real completion the source thread draws once from the act"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "steps",
+        "variant": "four named stages sharing the same source-thread path, with",
+        "source": "tool"
+      },
+      {
+        "type": "divider",
+        "variant": "one thick source-thread bend, not a hairline rule"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "prose",
+                "source": "examples",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "a source passage followed by question answer, key term and d",
+                "source": "examples"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 3,
+            "children": [
+              {
+                "type": "prose",
+                "source": "limits",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 9,
+            "children": [
+              {
+                "type": "cards",
+                "variant": "four candid boundary panels with the two privacy paths shari",
+                "source": "limits"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "media",
+            "variant": "editorial outcome figure with one stepped card corner and su",
+            "source": "use-cases",
+            "span": 5,
+            "collapse": "stack"
+          },
+          {
+            "type": "cards",
+            "variant": "four destinations for the same checked deck, each anchored t",
+            "source": "use-cases",
+            "span": 7,
+            "collapse": "stack"
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "variant": "single return-to-workbench action with source-check reminder",
+        "source": "make-cards"
+      },
+      {
+        "type": "faq",
+        "variant": "plain question and answer pairs with generous readable measu"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "compact pricing orientation with no promotional theatre",
+          "emphasis": "lead"
+        },
+        {
+          "type": "group",
+          "variant": "one plan decision group joining monthly yearly and one-off b",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "four scannable plan cards with Pro monthly recommended and a",
+              "source": "plans",
+              "emphasis": "lead"
+            },
+            {
+              "type": "actions",
+              "variant": "plan-specific free monthly yearly and credit actions with th"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "variant": "commitment comparison with source handling account and renew",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "variant": "billing answers kept with allowance cancellation refund and",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "flashcard-maker",
+    "title": "AI Flashcard Maker",
+    "jtbd": "Turn pasted English notes or a text-based PDF into source-linked Q&A or term-definition cards; let the visitor edit, reorder, merge, save, print, export, and study the deck on the device.",
+    "inputs": [
+      {
+        "id": "source-notes",
+        "kind": "text",
+        "label": "Paste English notes",
+        "placeholder": "Paste the chapter or lecture notes you want to turn into cards…",
+        "multiline": true,
+        "typical": {
+          "kind": "text",
+          "profile": "A 2,500-character English class note of about 400–500 words; up to 100,000 characters per deck."
+        }
+      },
+      {
+        "id": "source-file",
+        "kind": "file",
+        "label": "Or add a TXT, MD, or text-based PDF",
+        "required": true,
+        "typical": {
+          "kind": "document",
+          "profile": "An English chapter or lecture document with selectable text, commonly 5–40 PDF pages or a small TXT/MD note."
+        }
+      },
+      {
+        "id": "card-type",
+        "kind": "select",
+        "label": "Card type",
+        "required": true,
+        "options": [
+          {
+            "value": "mixed",
+            "label": "Mixed Q&A and key terms"
+          },
+          {
+            "value": "qa",
+            "label": "Question and answer"
+          },
+          {
+            "value": "terms",
+            "label": "Key terms and definitions"
+          }
+        ]
+      },
+      {
+        "id": "card-count",
+        "kind": "select",
+        "label": "Number of cards",
+        "required": true,
+        "options": [
+          {
+            "value": "auto",
+            "label": "Auto"
+          },
+          {
+            "value": "10",
+            "label": "10 cards"
+          },
+          {
+            "value": "20",
+            "label": "20 cards"
+          },
+          {
+            "value": "30",
+            "label": "30 cards"
+          }
+        ]
+      },
+      {
+        "id": "include-cloze",
+        "kind": "select",
+        "label": "Fill-in-the-blank cards",
+        "required": true,
+        "options": [
+          {
+            "value": "no",
+            "label": "No cloze cards"
+          },
+          {
+            "value": "yes",
+            "label": "Include source-based cloze cards"
+          }
+        ]
+      }
+    ],
+    "output": {
+      "label": "Editable source-linked flashcard deck",
+      "description": "The visible [data-tool-output] shows data-state, the actual card count, a large study card, and an editable list whose cards expose Front, Back, Source, and PDF page when available; Confirm deck, Expo"
+    },
+    "acceptance": [
+      {
+        "id": "biology-notes-deck",
+        "given": {
+          "source-notes": "Photosynthesis is the process by which plants convert light energy into chemical energy stored in glucose. Chlorophyll is the green pigment that absorbs light energy. The light-dependent reactions occur in the thylakoid membranes and produce ATP and NADPH. The Calvin cycle occurs in the stroma and uses ATP and NADPH to build sugar molecules. Stomata allow carbon dioxide to enter leaves, but water can also leave through them.",
+          "card-type": "mixed",
+          "card-count": "10",
+          "include-cloze": "no"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "Photosynthesis"
+          },
+          {
+            "kind": "contains",
+            "value": "Source"
+          },
+          {
+            "kind": "contains",
+            "value": "Front"
+          },
+          {
+            "kind": "contains",
+            "value": "Back"
+          }
+        ],
+        "steps": [
+          "s1",
+          "s2",
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "id": "text-pdf-deck",
+        "given": {
+          "card-type": "qa",
+          "card-count": "10",
+          "include-cloze": "no"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "contains",
+            "value": "126.00"
+          },
+          {
+            "kind": "contains",
+            "value": "Source"
+          },
+          {
+            "kind": "contains",
+            "value": "Front"
+          }
+        ],
+        "files": {
+          "source-file": {
+            "name": "study-document.pdf",
+            "mimeType": "application/pdf",
+            "base64": "JVBERi0xLjQK"
+          }
+        },
+        "steps": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      },
+      {
+        "id": "material-required",
+        "given": {
+          "source-notes": "",
+          "card-type": "mixed",
+          "card-count": "10",
+          "include-cloze": "no"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Add notes or a text-based PDF"
+          }
+        ],
+        "files": {
+          "source-file": null
+        },
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Free notes, PDFs, generated cards, edits and exports stay in the visitor’s browser. The open Qwen model and Transformers.js runtime are downloaded from Hugging Face on first use and cached; study mate"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Turn pasted English notes or a text-based PDF into source-linked Q&A or term-definition cards; let the visitor edit, reorder, merge, save, print, export, and study the deck on the device."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "9788e8df40e10228fdee49ed1b9014174552f7a1df42a542f79f5f63afdfeb9d",
+  "assetPlan": [
+  {
+    "path": "/images/entities/plan-free.svg",
+    "subject": "Free",
+    "purpose": "",
+    "alt": "Free",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-free",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-pro-monthly.svg",
+    "subject": "Pro monthly",
+    "purpose": "",
+    "alt": "Pro monthly",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-pro-monthly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-pro-yearly.svg",
+    "subject": "Pro yearly",
+    "purpose": "",
+    "alt": "Pro yearly",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-pro-yearly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-credit-pack.svg",
+    "subject": "Credit pack",
+    "purpose": "",
+    "alt": "Credit pack",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-credit-pack",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#F2C94C;--surface:#FFFFFF;--text:#18201B;--accent:#075E4B;--secondary:#DCEBE3;--source-thread:#075E4B;--heading-font:'Bricolage Grotesque',Arial,sans-serif;--body-font:'Atkinson Hyperlegible',Arial,sans-serif}html{background:var(--background);color-scheme:light}body{background:var(--background);color:var(--text);font-family:var(--body-font)}h1,h2,h3{font-family:var(--heading-font)}a{color:var(--accent);text-decoration-thickness:2px;text-underline-offset:0.18em}::selection{background:var(--accent);color:#FFFFFF}:focus-visible{outline:3px solid var(--text);outline-offset:4px}.source-thread{color:var(--source-thread);fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:square;stroke-linejoin:miter}.workbench-result{background:var(--surface);border:3px solid var(--text);box-shadow:8px 8px 0 var(--text)}.card-cut{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.source-thread{stroke-dasharray:none!important;stroke-dashoffset:0!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "flashcard-maker"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Flashcard Maker",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refunds",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "AI Flashcard Maker is independent of Anki and other brands mentioned. Generated cards need checking; no study outcome is guaranteed."
+}

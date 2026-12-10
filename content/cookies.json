@@ -1,0 +1,96 @@
+{
+  "title": "AI Flashcard Maker Cookie Policy",
+  "description": "Learn how AI Flashcard Maker uses essential cookies and browser storage for saved decks, sign-in, security and checkout, and how to manage them.",
+  "h1": "Cookie policy",
+  "heroText": "AI Flashcard Maker uses browser storage for saved work and may use essential cookies for security, sign-in and checkout. This policy explains those purposes and how your browser can clear or block them.",
+  "ctas": [
+    {
+      "label": "Read privacy policy",
+      "href": "/privacy/",
+      "primary": true
+    },
+    {
+      "label": "Ask a storage question",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "storage-used",
+      "title": "Storage the site uses",
+      "body": "Cookies are small records a site or provider asks a browser to keep; related browser storage can hold larger working data. Names and durations vary by browser and provider.",
+      "items": [
+        {
+          "title": "Saved decks",
+          "body": "Browser storage can keep a flashcard deck on your device so it remains available when you return. This local copy is separate from purchase and support records."
+        },
+        {
+          "title": "Essential operation",
+          "body": "Essential storage may support security, routing and reliable delivery of pages or form submissions. The core free tool does not require an advertising profile."
+        },
+        {
+          "title": "Sign-in and checkout",
+          "body": "Buying Pro or a credit pack involves sign-in and checkout. Providers may use essential cookies to maintain a secure session, preserve checkout state and prevent fraud."
+        }
+      ]
+    },
+    {
+      "id": "managing-storage",
+      "title": "Managing cookies and local data",
+      "body": "Your browser provides the direct controls for this site's stored data. Changes apply to the browser and device where you make them.",
+      "steps": [
+        {
+          "title": "Find the site settings",
+          "body": "Open your browser's privacy or site-data settings and locate the entry for this site. Browser help explains the exact wording for your version."
+        },
+        {
+          "title": "Clear or block storage",
+          "body": "Remove saved site data when you no longer need a local deck. Blocking essential cookies can disrupt sign-in, checkout or form delivery."
+        },
+        {
+          "title": "Check each device",
+          "body": "Repeat the choice on every browser and device you use. A setting changed on one device does not necessarily update another."
+        }
+      ]
+    },
+    {
+      "id": "cookie-questions",
+      "title": "Related privacy choices",
+      "body": "The privacy policy explains source material, messages and purchase records. You can also [return to the flashcard tool](/) and avoid cloud generation when you want the free on-device path."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/cookies/#webpage",
+        "url": "https://site.example/cookies/",
+        "name": "AI Flashcard Maker Cookie Policy",
+        "description": "Learn how AI Flashcard Maker uses essential cookies and browser storage for saved decks, sign-in, security and checkout, and how to manage them.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "about": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "AI Flashcard Maker",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "AI Flashcard Maker",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}

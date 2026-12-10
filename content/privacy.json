@@ -1,0 +1,128 @@
+{
+  "title": "AI Flashcard Maker Privacy Policy",
+  "description": "Read how AI Flashcard Maker handles notes, PDF uploads, cloud generations, contact messages and purchases, plus the choices and requests available to you.",
+  "h1": "Privacy policy",
+  "heroText": "This policy explains what AI Flashcard Maker handles when you make cards, buy a plan or write for support. The free and cloud paths treat source material differently, so the details below identify which path each statement concerns.",
+  "ctas": [
+    {
+      "label": "Make flashcards",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Request privacy help",
+      "href": "/contact/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "information-handled",
+      "title": "Information each path handles",
+      "body": "The information involved depends on the feature you choose. Source material, saved cards, support messages and purchases follow separate paths.",
+      "items": [
+        {
+          "title": "Free card making",
+          "body": "The free tool processes pasted English notes or a text-based PDF on your device, with no sign-in and no count. In this path, that file is never uploaded."
+        },
+        {
+          "title": "Cloud generation",
+          "body": "Each cloud generation sends the input you choose to the site's server so a stronger cloud model can return cards. Only submit material you are comfortable sending for that purpose."
+        },
+        {
+          "title": "Saved cards",
+          "body": "Saving a flashcard deck keeps it in browser storage on your device. Browser settings can remove that saved copy, making it unavailable when you return."
+        },
+        {
+          "title": "Messages and purchases",
+          "body": "The message form stores what you send for the owner. Buying involves sign-in and payment details used for checkout, security and billing support; never send a full payment-card number in a message."
+        }
+      ]
+    },
+    {
+      "id": "information-use",
+      "title": "Why information is used",
+      "body": "AI Flashcard Maker uses information only to operate the requested service and meet related obligations. Each purpose below connects to a specific activity.",
+      "items": [
+        {
+          "title": "Provide the tool",
+          "body": "Process the requested cards, keep saved work available and deliver the paid generation or export associated with your request."
+        },
+        {
+          "title": "Answer requests",
+          "body": "Read support messages, reproduce reported problems and respond to privacy, deletion, cancellation or billing questions."
+        },
+        {
+          "title": "Keep the service reliable",
+          "body": "Diagnose failures, prevent abuse, protect accounts and maintain the security of the tool and its message form."
+        },
+        {
+          "title": "Complete transactions",
+          "body": "Confirm purchases, apply paid entitlements, handle payment questions and keep records required for accounting or law."
+        }
+      ]
+    },
+    {
+      "id": "sharing-retention",
+      "title": "Sharing and retention",
+      "body": "Hosting, cloud generation and checkout require selected providers to process the information needed for their part of the service. Information is kept only as long as needed for those purposes, security, support, accounting and legal obligations; study notes are not sold."
+    },
+    {
+      "id": "privacy-choices",
+      "title": "Your privacy choices",
+      "body": "Depending on where you live, you may have rights to access, correct, delete or restrict the use of personal information. Use the contact form for a request and describe the record concerned without including unnecessary source material.",
+      "steps": [
+        {
+          "title": "Request a record change",
+          "body": "Ask through the contact form and identify the purchase or message concerned. Additional verification may be needed before a record is changed or released."
+        },
+        {
+          "title": "Remove local saved work",
+          "body": "Use your browser's site-data settings to remove decks stored on that device. This does not submit a request about server-side purchase or support records."
+        },
+        {
+          "title": "Manage browser storage",
+          "body": "The [cookie policy](/cookies/) explains essential storage and the effect of blocking or clearing it."
+        }
+      ]
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/privacy/#webpage",
+        "url": "https://site.example/privacy/",
+        "name": "AI Flashcard Maker Privacy Policy",
+        "description": "Read how AI Flashcard Maker handles notes, PDF uploads, cloud generations, contact messages and purchases, plus the choices and requests available to you.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "about": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "AI Flashcard Maker",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "AI Flashcard Maker",
+        "url": "https://site.example/"
+      }
+    ]
+  }
+}
