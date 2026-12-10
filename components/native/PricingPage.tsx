@@ -1,4 +1,5 @@
 import { Container, Section } from "@/components/Layout";
+import PriceViewProbe from "./PriceViewProbe";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { FaqList } from "./FaqList";
@@ -105,6 +106,7 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
             saveAmount={annualSaveAmount}
           />
           <p className="plans-note">{t.billingUnavailable}</p>
+          <PriceViewProbe />
         </Section>
       );
     }

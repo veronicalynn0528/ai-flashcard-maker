@@ -15,6 +15,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ORT_WASM_BASE } from "@/lib/ort-pin";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { track, trackSeen } from "@/lib/shipsite-events";
 import {
   bindSources,
   buildCardPrompt,
@@ -220,6 +221,18 @@ export default function FlashcardMaker({ language }: { language: string }) {
   const fileRef = useRef<HTMLInputElement | null>(null);
   const workingRef = useRef(false);
   const cancelRef = useRef(false);
+  // Measurement (owner-accounts.md "Events"): the deck's id is minted when the
+  // visitor first acts on a deck; card edits are counted for deck_confirmed;
+  // each upgrade-offer moment reports once per visit.
+  const deckIdRef = useRef("");
+  const editedCountRef = useRef(0);
+  const upgradeSeenRef = useRef<Set<string>>(new Set());
+  const deckId = () => (deckIdRef.current ||= `deck_${Math.random().toString(16).slice(2, 10)}`);
+  const reportUpgradeOffer = (moment: "wait" | "result") => {
+    if (upgradeSeenRef.current.has(moment)) return;
+    upgradeSeenRef.current.add(moment);
+    track("upgrade_offer_shown", { moment, target_tier: "pro" });
+  };
 
   const hasMaterial = notesLen > 0 || fileMeta !== null;
 
@@ -290,6 +303,8 @@ export default function FlashcardMaker({ language }: { language: string }) {
     const token = { cancelled: false };
     setPhase("working");
     setDeck(null);
+    deckIdRef.current = "";
+    editedCountRef.current = 0;
     setErrorText("");
     setErrorReason("");
     setWarnings([]);
@@ -574,8 +589,10 @@ export default function FlashcardMaker({ language }: { language: string }) {
 
   // ---- deck operations ----
 
-  const updateCard = (index: number, field: "front" | "back", value: string) =>
+  const updateCard = (index: number, field: "front" | "back", value: string) => {
+    editedCountRef.current += 1;
     setDeck((d) => (d ? { ...d, cards: d.cards.map((c, i) => (i === index ? { ...c, [field]: value } : c)) } : d));
+  };
 
   const deleteCard = (index: number) =>
     setDeck((d) => {
@@ -693,6 +710,11 @@ export default function FlashcardMaker({ language }: { language: string }) {
   };
 
   const confirmDeck = () => {
+    track("deck_confirmed", {
+      deck_id: deckId(),
+      card_count: deck?.cards.length ?? 0,
+      edited_card_count: Math.min(editedCountRef.current, deck?.cards.length ?? 0),
+    });
     setConfirmed(true);
     showToast(t.confirmedDeck);
   };
@@ -723,6 +745,7 @@ export default function FlashcardMaker({ language }: { language: string }) {
 
   const printDeck = () => {
     if (!deck) return;
+    trackSeen("print", { deck_id: deckId(), card_count: deck.cards.length });
     const w = window.open("", "_blank", "width=820,height=960");
     if (!w) return;
     const esc = (s: string) => s.replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch] ?? ch);
@@ -747,6 +770,7 @@ export default function FlashcardMaker({ language }: { language: string }) {
 
   const openStudy = () => {
     if (!deck) return;
+    trackSeen("study_start", { deck_id: deckId(), card_count: deck.cards.length });
     const order = deck.cards.map((_, i) => i).sort(() => Math.random() - 0.5);
     setStudy({ open: true, order, position: 0, flipped: false });
   };
@@ -759,6 +783,15 @@ export default function FlashcardMaker({ language }: { language: string }) {
       return { ...s, position, flipped: false };
     });
   const shuffleStudy = () => openStudy();
+
+  // The upgrade-offer moments report upgrade_offer_shown while the offer line
+  // is actually on screen (owner-accounts.md), once per visit per moment.
+  useEffect(() => {
+    if (phase === "working" && !waitDismissed) reportUpgradeOffer("wait");
+  }, [phase, waitDismissed]);
+  useEffect(() => {
+    if (phase === "result") reportUpgradeOffer("result");
+  }, [phase]);
 
   // ---- render ----
 
