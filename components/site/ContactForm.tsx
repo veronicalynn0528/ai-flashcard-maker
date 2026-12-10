@@ -18,6 +18,12 @@ export function ContactForm({ language }: { language: string }) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
+    const email = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    if (!email || message.length < 2) {
+      setStatus({ kind: "error", text: t.contactStatusError });
+      return;
+    }
     setStatus({ kind: "sending", text: t.contactSending });
     try {
       const response = await fetch("/api/_site/contact", {
@@ -44,7 +50,6 @@ export function ContactForm({ language }: { language: string }) {
     <form
       data-shipsite-contact
       className="contact-form"
-      noValidate
       onSubmit={(event) => {
         void onSubmit(event);
       }}
