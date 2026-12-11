@@ -97,6 +97,11 @@ async function ensureGenerator(
     // The engine wasm ships over the per-file deploy limit; load it from
     // jsDelivr at the pinned lockfile version instead (lib/ort-pin.ts).
     transformers.env.backends.onnx.wasm.wasmPaths = ORT_WASM_BASE;
+    // ORT's library default runs WASM inference synchronously on the main
+    // thread; in WebKit one synchronous batch can block the page for minutes
+    // (the tool then looks gone from the page). The proxy worker keeps the
+    // main thread free in every browser.
+    transformers.env.backends.onnx.wasm.proxy = true;
   const fileProgress = new Map<string, { loaded: number; total: number }>();
   const progress_callback = (info: any) => {
     if (
