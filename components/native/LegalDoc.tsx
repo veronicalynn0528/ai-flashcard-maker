@@ -24,6 +24,15 @@ export function LegalDoc({ content, config }: NativeRouteProps) {
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {section.body ? <p><Rich text={section.body} /></p> : null}
+            {section.steps?.length ? (
+              <ol className="doc-steps">
+                {section.steps.map((step) => (
+                  <li key={step.title}>
+                    <strong>{step.title}</strong> <Rich text={step.body} />
+                  </li>
+                ))}
+              </ol>
+            ) : null}
             {section.items?.length ? (
               <dl className="doc-dl">
                 {section.items.map((item) => (
