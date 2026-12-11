@@ -5,6 +5,7 @@
 import { fail, json, nowIso, rateLimit, sessionUser, HttpError } from "./util.mjs";
 import { authConfig, authStart, authCallback, authMe, authLogout } from "./auth.mjs";
 import { contact } from "./contact.mjs";
+import { siteEvents } from "./events.mjs";
 import { deckList, deckCreate, deckUpdate, deckDelete } from "./decks.mjs";
 import { payCheckoutGet, payCheckoutPost, payPortalGet, payPortalPost, payStatus, payPlan, payWebhook, payReturn } from "./pay.mjs";
 import { cloudGeneration, accountOverview } from "./cloud.mjs";
@@ -35,6 +36,7 @@ route("POST", "/api/decks", { auth: true, limit: [30, 60_000] }, deckCreate);
 route("PATCH", "/api/decks/:id", { auth: true, limit: [60, 60_000] }, deckUpdate);
 route("DELETE", "/api/decks/:id", { auth: true, limit: [30, 60_000] }, deckDelete);
 route("POST", "/api/_site/contact", { probeSafe: true, limit: [5, 60 * 60_000] }, contact);
+route("POST", "/api/_site/events", { probeSafe: true, limit: [240, 60_000] }, siteEvents);
 
 function matchRoute(method, pathname) {
   const exact = routes.get(`${method} ${pathname}`);

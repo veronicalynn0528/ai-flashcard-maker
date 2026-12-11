@@ -13,7 +13,7 @@ import type { NativeRouteProps } from "./registry";
  * page answers how it works, what the cards look like, where the limits are
  * and the ways to use a deck, then hands the visitor back to the tool.
  */
-export default function HomePage({ content, config }: NativeRouteProps) {
+export default function HomePage({ route, content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const inTool = (href: string) => (href === "/" ? "#tool" : href);
   const closingIndex = content.sections.findIndex((s) => s.id === "make-cards");
@@ -105,6 +105,13 @@ export default function HomePage({ content, config }: NativeRouteProps) {
           </Fragment>
         ))}
         {closingIndex < 0 ? faqBlock : null}
+        {route.lastModified ? (
+          <Container>
+            <p className="table-note page-updated">
+              Last updated: <time dateTime={route.lastModified}>{route.lastModified}</time>
+            </p>
+          </Container>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>

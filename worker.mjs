@@ -189,6 +189,17 @@ export default {
       if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
       return new Response(apiResponse.body, { status: apiResponse.status, statusText: apiResponse.statusText, headers });
     }
+    // /refunds/ is a search-facing alias of the one refund page: the route
+    // contract keeps /refund/ as the only refund route, so the alias answers
+    // a permanent redirect, never a second copy of the content.
+    if (url.pathname === "/refunds" || url.pathname === "/refunds/") {
+      const headers = new Headers({
+        Location: new URL("/refund/", request.url).toString(),
+        "Cache-Control": "public, max-age=3600",
+      });
+      if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: 308, headers });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

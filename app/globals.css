@@ -531,6 +531,12 @@ p {
   width: 100%;
 }
 
+/* The not-ready start is a prompt, not a tool-width primary banner: until the
+   visitor has material in, it keeps only the width its words need. */
+.capability-actions .btn[data-ready="false"] {
+  width: auto;
+}
+
 .wb-privacy {
   font-size: var(--type-small);
   color: var(--text-muted);
@@ -1464,6 +1470,17 @@ p {
   background: var(--surface-alt);
 }
 
+/* The label column keeps its words on one line; the table scrolls
+   (.table-scroll) instead of squeezing the labels into two-line wraps. */
+.compare-table thead th,
+.compare-table th:first-child {
+  min-width: 13rem;
+}
+
+.compare-table tbody th {
+  white-space: nowrap;
+}
+
 .table-note {
   font-size: var(--type-small);
   color: var(--text-muted);
@@ -1562,7 +1579,9 @@ p {
   background: var(--surface);
   border: 2px solid var(--text);
   border-radius: var(--radius);
-  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+  /* The panel keeps its frame but its content sits on the page's shared text
+     edge, not a padding's width in from it. */
+  padding: clamp(1.1rem, 2.4vw, 1.6rem) 0;
   max-width: 40rem;
 }
 
