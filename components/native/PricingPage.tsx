@@ -111,33 +111,35 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     if (s.id === "comparison" && s.table) {
       return (
         <Section id="comparison" title={s.title} lead={s.body ? <Rich text={s.body} /> : undefined}>
-          <table className="compare-table">
-            <caption>{s.table.caption}</caption>
-            <thead>
-              <tr>
-                {s.table.columns.map((column) => (
-                  <th key={column} scope="col">
-                    {column}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {s.table.rows.map((row, index) => (
-                <tr key={row.recordKey ?? index} data-record-key={row.recordKey}>
-                  {row.cells.map((cell, cellIndex) =>
-                    cellIndex === 0 ? (
-                      <th key={cellIndex} scope="row">
-                        {cell}
-                      </th>
-                    ) : (
-                      <td key={cellIndex}>{cell}</td>
-                    ),
-                  )}
+          <div className="table-scroll">
+            <table className="compare-table">
+              <caption>{s.table.caption}</caption>
+              <thead>
+                <tr>
+                  {s.table.columns.map((column) => (
+                    <th key={column} scope="col">
+                      {column}
+                    </th>
+                  ))}
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {s.table.rows.map((row, index) => (
+                  <tr key={row.recordKey ?? index} data-record-key={row.recordKey}>
+                    {row.cells.map((cell, cellIndex) =>
+                      cellIndex === 0 ? (
+                        <th key={cellIndex} scope="row">
+                          {cell}
+                        </th>
+                      ) : (
+                        <td key={cellIndex}>{cell}</td>
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           {s.table.lastCheckedAt ? (
             <p className="table-note">
               {t.checkedLabel} <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>
