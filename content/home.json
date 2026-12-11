@@ -86,6 +86,33 @@
       ]
     },
     {
+      "id": "pdf-expand-worked-examples",
+      "title": "Worked examples: from study material to a useful deck",
+      "body": "Use these examples to prepare your input and review the first draft. The same source links and editing tools apply whether your material begins as notes, slide text or both.",
+      "items": [
+        {
+          "title": "From class notes: paste, draft, check — a worked example",
+          "body": "Suppose your notes say, “Osmosis is the net movement of water across a selectively permeable membrane from higher to lower water potential.” A draft card might ask, “What is osmosis?” with that definition as its answer. Paste the passage, draft the deck, then use the card’s source link to check that the membrane and water-potential conditions survived in the wording."
+        },
+        {
+          "title": "From PowerPoint: turning slide text into cards",
+          "body": "Select and copy the slide text, including any speaker notes you want to use, then paste it into the notes box. Keep slide headings with their bullet points so a statement such as “Mitochondria produce ATP” retains its topic. Review the resulting question and definition cards against the original slide text rather than relying on a shortened bullet alone."
+        },
+        {
+          "title": "Mixed sources: notes and slides in one deck",
+          "body": "Paste your class notes and copied slide text into the same input, with a short heading between topics. The combined material can produce both question and answer cards and key-term cards. During review, merge overlapping cards where the two sources repeat a point, and keep the wording that preserves the most useful context."
+        },
+        {
+          "title": "Getting the card count right for your exam",
+          "body": "Choose Auto for a first pass, or select 10, 20 or 30 cards to match the scope of your revision. A smaller deck suits a quick check of one topic; a larger target gives a broader chapter more room. The count is a drafting target, not a substitute for review: remove weak or duplicate cards and keep the ones that cover what your exam expects."
+        },
+        {
+          "title": "What to do when the first draft misses a term",
+          "body": "First check whether the term and its definition appear in the source passage. If they do, edit the relevant card so the missing idea is explicit and verify it against the source. If the term was absent from your input, add the original sentence to your notes and draft again, then review the new cards for overlap with the ones you already checked."
+        }
+      ]
+    },
+    {
       "id": "pdf-requirements",
       "title": "Which PDFs an AI flashcard maker can read: text, not scans",
       "body": "The tool reads PDFs whose words can be selected in a PDF viewer. That covers text exported from a word processor, slides saved as PDF, downloaded papers and most study guides. A page that is only a picture — a scan or a photograph of notes — has no selectable words, so there is nothing for the tool to read."
