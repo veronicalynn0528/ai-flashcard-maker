@@ -939,7 +939,7 @@ export default function FlashcardMaker({ language }: { language: string }) {
             type="submit"
             className="btn btn-primary btn-lg primary"
             data-jtbd-action="make-deck"
-            aria-disabled={!hasMaterial || phase === "working" ? "true" : undefined}
+            aria-disabled={phase === "working" ? "true" : undefined}
           >
             {phase === "working" ? t.startWorking : hasMaterial ? t.startReady : t.startNotReady}
           </button>
