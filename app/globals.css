@@ -1360,12 +1360,10 @@ p {
 
 .plans-grid {
   display: grid;
+  /* Two columns on desktop: four across gives each card a ~24-char measure
+     at the page's 880px reading width; two across keeps the prices scannable. */
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
-}
-
-@media (min-width: 940px) {
-  .plans-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 @media (max-width: 560px) {
@@ -1435,8 +1433,15 @@ p {
   text-align: center;
 }
 
+/* Wide comparison tables scroll sideways on phones instead of squeezing their
+   label column into three-line wraps. */
+.table-scroll {
+  overflow-x: auto;
+}
+
 .compare-table {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
   background: var(--surface);
   border: 2px solid var(--text);

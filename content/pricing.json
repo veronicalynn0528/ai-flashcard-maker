@@ -37,7 +37,7 @@
     {
       "id": "comparison",
       "title": "Compare the commitments",
-      "body": "The practical differences are where the work happens and what renews. Secure checkout · Cancel anytime.",
+      "body": "The practical differences are where the work happens and what renews. Paid plans arrive when checkout opens; until then the whole tool is free on your device.",
       "table": {
         "caption": "Practical differences between Free, Pro and the credit pack",
         "columns": [
@@ -55,8 +55,7 @@
               "None"
             ],
             "status": "working",
-            "recordKey": "plan-free",
-            "observedAt": "2026-12-10"
+            "recordKey": "plan-free"
           },
           {
             "cells": [
@@ -66,8 +65,7 @@
               "Renews monthly until cancelled"
             ],
             "status": "working",
-            "recordKey": "plan-pro-monthly",
-            "observedAt": "2026-12-10"
+            "recordKey": "plan-pro-monthly"
           },
           {
             "cells": [
@@ -77,8 +75,7 @@
               "Renews yearly until cancelled"
             ],
             "status": "working",
-            "recordKey": "plan-pro-yearly",
-            "observedAt": "2026-12-10"
+            "recordKey": "plan-pro-yearly"
           },
           {
             "cells": [
@@ -88,11 +85,9 @@
               "One payment; no renewal"
             ],
             "status": "working",
-            "recordKey": "plan-credit-pack",
-            "observedAt": "2026-12-10"
+            "recordKey": "plan-credit-pack"
           }
-        ],
-        "lastCheckedAt": "2026-12-10"
+        ]
       }
     },
     {
