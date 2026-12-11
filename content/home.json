@@ -1,6 +1,6 @@
 {
   "title": "AI Flashcard Maker – Free, No Sign-Up",
-  "description": "Turn notes or a text-based PDF into editable, source-linked flashcards free on your device. No sign-up; review, print, export, or study your deck.",
+  "description": "Turn notes, PowerPoint text or a text-based PDF into editable, source-linked flashcards free on your device. No sign-up; review, print, export, or study your deck.",
   "h1": "AI Flashcard Maker",
   "heroText": "AI Flashcard Maker turns pasted English notes or a text-based PDF into a flashcard deck. Free use runs on your own device with no sign-up and no daily count, so you can turn study materials into cards without creating an account.",
   "ctas": [
@@ -59,6 +59,76 @@
         {
           "title": "Duplicate cleanup",
           "body": "If another card asks “What creates cellular energy?”, it may overlap with the first question. Compare both, keep the clearer wording and merge any useful detail before removing the duplicate."
+        }
+      ]
+    },
+    {
+      "id": "pdf-steps",
+      "title": "How to make flashcards from a PDF",
+      "body": "An AI flashcard maker from PDF works best when you know what happens at each step. This is exactly what the tool does with lecture slides, textbook chapters or paper excerpts once their text can be selected.",
+      "items": [
+        {
+          "title": "Add the PDF or its text",
+          "body": "Choose the file, or copy the text out of it and paste it into the notes box. A text-based PDF needs no conversion; the tool takes its words as they are."
+        },
+        {
+          "title": "Let it draft the cards",
+          "body": "The tool reads the passage, proposes question and answer cards for the important statements and definition cards for key terms, working through longer documents passage by passage."
+        },
+        {
+          "title": "Check against the source",
+          "body": "Each draft card carries a link back to the passage it came from. Compare the wording with the original and edit, merge or remove cards before you start studying."
+        },
+        {
+          "title": "Export or print the deck",
+          "body": "Save the deck on this device, print it as paper flashcards or export it to another study app. Nothing is uploaded in free use; the result stays yours."
+        }
+      ]
+    },
+    {
+      "id": "pdf-requirements",
+      "title": "Which PDFs an AI flashcard maker can read: text, not scans",
+      "body": "The tool reads PDFs whose words can be selected in a PDF viewer. That covers text exported from a word processor, slides saved as PDF, downloaded papers and most study guides. A page that is only a picture — a scan or a photograph of notes — has no selectable words, so there is nothing for the tool to read."
+    },
+    {
+      "id": "notes-powerpoint",
+      "title": "Start from class notes or PowerPoint text",
+      "body": "Notes you typed, and text copied out of a slide deck, work the same way as a PDF. Paste them into the notes box and the tool drafts the same kind of source-linked cards. A PowerPoint file itself is not an accepted upload; select the slide text and paste it, or save the deck as a text-based PDF first."
+    },
+    {
+      "id": "long-pdfs",
+      "title": "How long PDFs are handled",
+      "body": "A long document is not asked for all at once. The tool splits it into smaller passages, prepares cards for each in turn and shows progress as it goes, so a whole chapter is processed without one oversized request. Files up to 10 MB are accepted."
+    },
+    {
+      "id": "scans-images",
+      "title": "Why scanned and image PDFs cannot be read",
+      "body": "A scanned page stores a picture of the letters, not the letters themselves. Without a text layer there are no words to turn into cards, and this version does not run character recognition to recover them. If your only copy is a scan, transcribe it, run it through a separate OCR tool or copy the text where a digital version exists, then paste the text in."
+    },
+    {
+      "id": "source-links",
+      "title": "Every card links back to the PDF original",
+      "body": "When a card is drafted, the passage it came from is kept with it. One click returns you to the original wording, so you can confirm a definition, catch a missing exception or add context the draft left out before the deck reaches your revision."
+    },
+    {
+      "id": "pdf-faq",
+      "title": "Common questions about files: scans, image PDFs and size",
+      "items": [
+        {
+          "title": "Can I upload a scanned PDF?",
+          "body": "No. A scan has no selectable text, so the tool cannot draft cards from it. Make or find a text version of the same material and paste that instead."
+        },
+        {
+          "title": "Can I upload slides?",
+          "body": "A PowerPoint file is not an accepted upload. Select the text on the slides and paste it, or export the deck as a text-based PDF, which the tool reads."
+        },
+        {
+          "title": "Is there a page limit?",
+          "body": "There is no fixed page count. Long documents are processed passage by passage, and the accepted file size is up to 10 MB."
+        },
+        {
+          "title": "What if my PDF fails to load?",
+          "body": "The file is most likely a scan, a photograph of pages or a password-protected export. Check that its text can be selected in a PDF viewer; if it can and it still fails, use the [contact form](/contact/) and say what happened."
         }
       ]
     },
