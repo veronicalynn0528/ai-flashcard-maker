@@ -15,7 +15,7 @@ export function LegalDoc({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Container className="page-band">
+        <Container className="ss-full page-band">
           <div className="page-head">
             <h1>{content.h1}</h1>
             <p className="page-lede"><Rich text={content.heroText} /></p>
@@ -48,7 +48,7 @@ export function LegalDoc({ content, config }: NativeRouteProps) {
           </Section>
         ))}
         {content.ctas?.length ? (
-          <Container>
+          <Container className="ss-full">
             <p className="page-end-links">
               {content.ctas.map((cta) => (
                 <a key={cta.label} href={cta.href}>
