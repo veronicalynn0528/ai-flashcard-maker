@@ -86,7 +86,7 @@ function planCardFrom(item: { title: string; body: string }): PlanCardData {
  * both always visible; the billing toggle only marks the visitor's pick. This
  * deployment is free-first, so no checkout control is shown yet.
  */
-export default function PricingPage({ content, config }: NativeRouteProps) {
+export default function PricingPage({ content, config, route }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const plansSection = content.sections.find((s) => s.id === "plans");
   const planCards = (plansSection?.items ?? []).map(planCardFrom);
@@ -162,13 +162,20 @@ export default function PricingPage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Container className="page-band">
+        <Container className="ss-full page-band">
           <div className="page-head">
             <h1>{content.h1}</h1>
             <p className="page-lede">{content.heroText ? <Rich text={content.heroText} /> : null}</p>
           </div>
         </Container>
         {content.sections.map((section) => renderSection(section))}
+        {route.lastModified ? (
+          <Container className="ss-full">
+            <p className="table-note page-updated">
+              Last updated: <time dateTime={route.lastModified}>{route.lastModified}</time>
+            </p>
+          </Container>
+        ) : null}
       </main>
       <SiteFooter config={config} />
     </>
