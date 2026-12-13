@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 import { Container, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
@@ -144,6 +146,24 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
             <p className="table-note">
               {t.checkedLabel} <time dateTime={s.table.lastCheckedAt}>{s.table.lastCheckedAt}</time>
             </p>
+          ) : null}
+        </Section>
+      );
+    }
+    if (s.id === "free-vs-paid") {
+      return (
+        <Section id="free-vs-paid" title={s.title} lead={s.body ? <Rich text={s.body} /> : undefined}>
+          {s.items?.length ? (
+            <dl className="doc-dl">
+              {s.items.map((item) => (
+                <Fragment key={item.title}>
+                  <dt>{item.title}</dt>
+                  <dd>
+                    <Rich text={item.body} />
+                  </dd>
+                </Fragment>
+              ))}
+            </dl>
           ) : null}
         </Section>
       );
