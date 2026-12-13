@@ -63,56 +63,6 @@
       ]
     },
     {
-      "id": "pdf-steps",
-      "title": "How to make flashcards from a PDF",
-      "body": "An AI flashcard maker from PDF works best when you know what happens at each step. This is exactly what the tool does with lecture slides, textbook chapters or paper excerpts once their text can be selected.",
-      "items": [
-        {
-          "title": "Add the PDF or its text",
-          "body": "Choose the file, or copy the text out of it and paste it into the notes box. A text-based PDF needs no conversion; the tool takes its words as they are."
-        },
-        {
-          "title": "Let it draft the cards",
-          "body": "The tool reads the passage, proposes question and answer cards for the important statements and definition cards for key terms, working through longer documents passage by passage."
-        },
-        {
-          "title": "Check against the source",
-          "body": "Each draft card carries a link back to the passage it came from. Compare the wording with the original and edit, merge or remove cards before you start studying."
-        },
-        {
-          "title": "Export or print the deck",
-          "body": "Save the deck on this device, print it as paper flashcards or export it to another study app. Nothing is uploaded in free use; the result stays yours."
-        }
-      ]
-    },
-    {
-      "id": "pdf-expand-worked-examples",
-      "title": "Worked examples: from study material to a useful deck",
-      "body": "Use these examples to prepare your input and review the first draft. The same source links and editing tools apply whether your material begins as notes, slide text or both.",
-      "items": [
-        {
-          "title": "From class notes: paste, draft, check — a worked example",
-          "body": "Suppose your notes say, “Osmosis is the net movement of water across a selectively permeable membrane from higher to lower water potential.” A draft card might ask, “What is osmosis?” with that definition as its answer. Paste the passage, draft the deck, then use the card’s source link to check that the membrane and water-potential conditions survived in the wording."
-        },
-        {
-          "title": "From PowerPoint: turning slide text into cards",
-          "body": "Select and copy the slide text, including any speaker notes you want to use, then paste it into the notes box. Keep slide headings with their bullet points so a statement such as “Mitochondria produce ATP” retains its topic. Review the resulting question and definition cards against the original slide text rather than relying on a shortened bullet alone."
-        },
-        {
-          "title": "Mixed sources: notes and slides in one deck",
-          "body": "Paste your class notes and copied slide text into the same input, with a short heading between topics. The combined material can produce both question and answer cards and key-term cards. During review, merge overlapping cards where the two sources repeat a point, and keep the wording that preserves the most useful context."
-        },
-        {
-          "title": "Getting the card count right for your exam",
-          "body": "Choose Auto for a first pass, or select 10, 20 or 30 cards to match the scope of your revision. A smaller deck suits a quick check of one topic; a larger target gives a broader chapter more room. The count is a drafting target, not a substitute for review: remove weak or duplicate cards and keep the ones that cover what your exam expects."
-        },
-        {
-          "title": "What to do when the first draft misses a term",
-          "body": "First check whether the term and its definition appear in the source passage. If they do, edit the relevant card so the missing idea is explicit and verify it against the source. If the term was absent from your input, add the original sentence to your notes and draft again, then review the new cards for overlap with the ones you already checked."
-        }
-      ]
-    },
-    {
       "id": "pdf-requirements",
       "title": "Which PDFs an AI flashcard maker can read: text, not scans",
       "body": "The tool reads PDFs whose words can be selected in a PDF viewer. That covers text exported from a word processor, slides saved as PDF, downloaded papers and most study guides. A page that is only a picture — a scan or a photograph of notes — has no selectable words, so there is nothing for the tool to read."
@@ -125,39 +75,7 @@
     {
       "id": "long-pdfs",
       "title": "How long PDFs are handled",
-      "body": "A long document is not asked for all at once. The tool splits it into smaller passages, prepares cards for each in turn and shows progress as it goes, so a whole chapter is processed without one oversized request. Files up to 10 MB are accepted."
-    },
-    {
-      "id": "scans-images",
-      "title": "Why scanned and image PDFs cannot be read",
-      "body": "A scanned page stores a picture of the letters, not the letters themselves. Without a text layer there are no words to turn into cards, and this version does not run character recognition to recover them. If your only copy is a scan, transcribe it, run it through a separate OCR tool or copy the text where a digital version exists, then paste the text in."
-    },
-    {
-      "id": "source-links",
-      "title": "Every card links back to the PDF original",
-      "body": "When a card is drafted, the passage it came from is kept with it. One click returns you to the original wording, so you can confirm a definition, catch a missing exception or add context the draft left out before the deck reaches your revision."
-    },
-    {
-      "id": "pdf-faq",
-      "title": "Common questions about files: scans, image PDFs and size",
-      "items": [
-        {
-          "title": "Can I upload a scanned PDF?",
-          "body": "No. A scan has no selectable text, so the tool cannot draft cards from it. Make or find a text version of the same material and paste that instead."
-        },
-        {
-          "title": "Can I upload slides?",
-          "body": "A PowerPoint file is not an accepted upload. Select the text on the slides and paste it, or export the deck as a text-based PDF, which the tool reads."
-        },
-        {
-          "title": "Is there a page limit?",
-          "body": "There is no fixed page count. Long documents are processed passage by passage, and the accepted file size is up to 10 MB."
-        },
-        {
-          "title": "What if my PDF fails to load?",
-          "body": "The file is most likely a scan, a photograph of pages or a password-protected export. Check that its text can be selected in a PDF viewer; if it can and it still fails, use the [contact form](/contact/) and say what happened."
-        }
-      ]
+      "body": "A long document is not asked for all at once. The tool splits it into smaller passages, prepares cards for each in turn and shows progress as it goes, so a whole chapter is processed without one oversized request."
     },
     {
       "id": "limits",
@@ -202,6 +120,24 @@
         {
           "title": "Continue in another app",
           "body": "Use Anki export to take the deck into a separate study routine. The [official Anki overview](https://apps.ankiweb.net/) and its [review manual](https://docs.ankiweb.net/manual/background) explain recall-based scheduling, one approach to spaced repetition."
+        }
+      ]
+    },
+    {
+      "id": "pdf-faq",
+      "title": "Common questions about files: scans, image PDFs and size",
+      "items": [
+        {
+          "title": "Can I upload a scanned PDF?",
+          "body": "No. A scan has no selectable text, so the tool cannot draft cards from it. Make or find a text version of the same material and paste that instead."
+        },
+        {
+          "title": "Is there a page limit?",
+          "body": "There is no fixed page count. Long documents are processed passage by passage, and the accepted formats and file size are shown beside the file chooser above."
+        },
+        {
+          "title": "What if my PDF fails to load?",
+          "body": "The file is most likely a scan, a photograph of pages or a password-protected export. Check that its text can be selected in a PDF viewer; if it can and it still fails, use the [contact form](/contact/) and say what happened."
         }
       ]
     },

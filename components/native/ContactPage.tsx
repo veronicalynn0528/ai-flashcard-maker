@@ -52,7 +52,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Container className="page-band">
+        <Container className="page-band ss-full">
           <div className="page-head">
             <h1>{content.h1}</h1>
             <p className="page-lede">{content.heroText ? <Rich text={content.heroText} /> : null}</p>
