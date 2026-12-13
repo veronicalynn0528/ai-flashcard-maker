@@ -9,6 +9,13 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
+/* Reading measure: at 1rem Atkinson a ch is about 11.4px while average prose
+   characters run about 7.9px, so 61ch (≈695px) holds ~88 characters — inside
+   the 45–90 a line should keep. 80ch would hold well over 100. */
+:root:root {
+  --ss-measure: 61ch;
+}
+
 :root {
   --background: #F2C94C;
   --surface: #FFFFFF;
@@ -475,6 +482,12 @@ p {
   margin: 0 0 1.1rem;
 }
 
+/* The lede sits under the workbench (HeroTool's intro), not above the tool. */
+.hero-intro {
+  margin: 1.4rem 0 0;
+  max-inline-size: var(--ss-measure);
+}
+
 .hero-ctas {
   display: flex;
   flex-wrap: wrap;
@@ -514,6 +527,12 @@ p {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.7rem;
+}
+
+/* Desk: the settings column is tight, so a label keeps its words on one line
+   (the grid is one column below 860px, where labels have room again). */
+@media (min-width: 861px) {
+  .wb-settings .field > label { white-space: nowrap; }
 }
 
 .wb-notes-actions {

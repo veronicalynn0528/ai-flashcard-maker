@@ -82,11 +82,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
     <>
       <SiteHeader config={config} />
       <main id="main">
-        <Container className="hero">
+        <Container className="hero ss-full">
           <div className="hero-grid">
             <div className="hero-copy">
               <h1>{content.h1}</h1>
-              <p className="hero-lede"><Rich text={content.heroText} /></p>
               <div className="hero-ctas">
                 {content.ctas?.map((cta) => (
                   <a key={cta.label} href={inTool(cta.href)}>
@@ -97,6 +96,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             </div>
             <FlashcardMaker language={config.language} />
           </div>
+          <p className="hero-lede hero-intro"><Rich text={content.heroText} /></p>
         </Container>
         {content.sections.map((section, index) => (
           <Fragment key={section.id}>
