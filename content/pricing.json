@@ -1,6 +1,6 @@
 {
   "title": "AI Flashcard Maker Pricing – Free and Pro Plans",
-  "description": "Use the full flashcard maker on your device for free, or choose Pro monthly, Pro annual, or a one-off credit pack for cloud generations.",
+  "description": "AI flashcard maker pricing in plain terms: the full tool is free on your own device, Pro is $5/month or $50/year for cloud generations, and a $2.99 credit pack never expires.",
   "h1": "AI Flashcard Maker pricing",
   "heroText": "Choose the way to make flashcards that fits your study routine, from the complete free tool to paid cloud results. [Try the free tool](/) before deciding.",
   "ctas": [
@@ -31,6 +31,25 @@
         {
           "title": "Credit pack",
           "body": "For occasional cloud results with nothing to renew. Pay $2.99 once for 95 cloud generations. The credits never expire."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-paid",
+      "title": "Is the free version really enough?",
+      "body": "Yes, for most study work. The free tool makes flashcards from your notes, PDFs and slides entirely on your own device, with no sign-in and no card details — you can edit, save, print, export and study without paying anything. The paid options are only for cloud generation, which runs on a stronger model and is faster than waiting on your device. If you make decks occasionally, stay free; if you generate large decks from long documents every day, Pro monthly or a credit pack is the cheaper path.",
+      "items": [
+        {
+          "title": "Stay free when you",
+          "body": "study a few decks a week, work from documents under a few dozen pages, and do not mind generation running on your own device."
+        },
+        {
+          "title": "Consider Pro when you",
+          "body": "generate from long PDFs or lecture slides often and want faster, stronger cloud results — $5 a month gives 380 cloud generations, or $50 a year works out cheaper."
+        },
+        {
+          "title": "The credit pack when you",
+          "body": "want cloud results only occasionally: one payment of $2.99 for 95 cloud generations that never expire, with nothing to cancel."
         }
       ]
     },
@@ -97,6 +116,14 @@
     }
   ],
   "faq": [
+    {
+      "question": "How much does AI Flashcard Maker cost?",
+      "answer": "Nothing to start: the complete tool is free on your own device. The paid options are for cloud generation — Pro at $5 a month, Pro yearly at $50 a year, or a one-off credit pack at $2.99 for 95 cloud generations that never expire."
+    },
+    {
+      "question": "Is AI Flashcard Maker free without signing up?",
+      "answer": "Yes. The free tool works on your own device with no account, no sign-in and no card details, including editing, saving, printing, export and study."
+    },
     {
       "question": "What happens when my Pro allowance is used up?",
       "answer": "Cloud generation pauses until the next monthly reset. You can buy a credit pack for more cloud use or continue with the free device tool."
@@ -167,6 +194,22 @@
         "@type": "FAQPage",
         "@id": "https://site.example/pricing/#faq",
         "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does AI Flashcard Maker cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Nothing to start: the complete tool is free on your own device. The paid options are for cloud generation — Pro at $5 a month, Pro yearly at $50 a year, or a one-off credit pack at $2.99 for 95 cloud generations that never expire."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is AI Flashcard Maker free without signing up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The free tool works on your own device with no account, no sign-in and no card details, including editing, saving, printing, export and study."
+            }
+          },
           {
             "@type": "Question",
             "name": "What happens when my Pro allowance is used up?",
