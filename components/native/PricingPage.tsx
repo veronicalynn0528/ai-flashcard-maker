@@ -113,7 +113,7 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
     if (s.id === "comparison" && s.table) {
       return (
         <Section id="comparison" title={s.title} lead={s.body ? <Rich text={s.body} /> : undefined}>
-          <div className="table-scroll">
+          <div className="ss-scroll">
             <table className="compare-table">
               <caption>{s.table.caption}</caption>
               <thead>
