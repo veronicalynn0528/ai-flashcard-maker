@@ -106,7 +106,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         ))}
         {closingIndex < 0 ? faqBlock : null}
         {route.lastModified ? (
-          <Container>
+          <Container className="ss-full">
             <p className="table-note page-updated">
               Last updated: <time dateTime={route.lastModified}>{route.lastModified}</time>
             </p>

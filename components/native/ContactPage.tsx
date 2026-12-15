@@ -58,12 +58,11 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             <p className="page-lede">{content.heroText ? <Rich text={content.heroText} /> : null}</p>
           </div>
         </Container>
-        <Container>
-          <section className="contact-panel" aria-labelledby="contact-panel-title">
-            <h2 id="contact-panel-title">{writeCta?.label ?? t.contactSend}</h2>
+        <Section id="contact-panel" title={writeCta?.label ?? t.contactSend}>
+          <div className="contact-panel">
             <ContactForm language={config.language} />
-          </section>
-        </Container>
+          </div>
+        </Section>
         {content.sections.map((section) => (
           <Fragment key={section.id}>{renderSection(section)}</Fragment>
         ))}
