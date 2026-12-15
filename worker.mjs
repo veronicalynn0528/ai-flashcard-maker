@@ -200,6 +200,17 @@ export default {
       if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
       return new Response(null, { status: 308, headers });
     }
+    // The retired pricing route: the pricing page lives at /pricing/, and the
+    // old address answers a permanent redirect, never a 404 or a second copy
+    // of the content.
+    if (url.pathname === "/ai-flashcard-maker-pricing" || url.pathname === "/ai-flashcard-maker-pricing/") {
+      const headers = new Headers({
+        Location: new URL("/pricing/", request.url).toString(),
+        "Cache-Control": "public, max-age=3600",
+      });
+      if (env.SHIPSITE_ENVIRONMENT === "preview") headers.set("X-Robots-Tag", "noindex, nofollow");
+      return new Response(null, { status: 308, headers });
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
