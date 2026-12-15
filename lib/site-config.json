@@ -778,10 +778,7 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;700&display=swap"
-  ],
+  "fontLinks": [],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
