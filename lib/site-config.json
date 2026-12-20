@@ -71,7 +71,7 @@
       "copyContractRef": "copy:3df5f8b74ac6ce843a7911b0ea1909137a0b5f05ad86bcf1770450fad267a797",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-10"
+      "lastModified": "2026-12-19"
     },
     {
       "path": "/contact/",
@@ -834,5 +834,6 @@
       "google_sign_in",
       "payment_platform"
     ]
-  }
+  },
+  "attribution": false
 }
