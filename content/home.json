@@ -95,7 +95,7 @@
     {
       "id": "limits",
       "title": "Know the limits",
-      "body": "A first draft still needs your judgment. These boundaries explain what the tool accepts and where each kind of processing happens.",
+      "body": "A first draft still needs your judgment. These boundaries explain what the tool accepts and where each kind of processing happens. [Read common file questions](#faq).",
       "items": [
         {
           "title": "Text, not scans",

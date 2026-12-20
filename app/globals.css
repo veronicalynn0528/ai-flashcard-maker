@@ -1361,6 +1361,10 @@ p {
   color: var(--accent-ink);
 }
 
+.file-guide {
+  padding: 0 1rem 1rem;
+}
+
 /* ---- Inner pages ---- */
 
 .page-band {

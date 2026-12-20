@@ -34,16 +34,37 @@ export function LegalDoc({ content, config }: NativeRouteProps) {
               </ol>
             ) : null}
             {section.items?.length ? (
-              <dl className="doc-dl">
-                {section.items.map((item) => (
-                  <Fragment key={item.title}>
-                    <dt>{item.title}</dt>
-                    <dd>
-                      <Rich text={item.body} />
-                    </dd>
-                  </Fragment>
-                ))}
-              </dl>
+              section.id === "checking-cards" ? (
+                <div className="table-scroll">
+                  <table className="compare-table" aria-labelledby={`${section.id}-title`}>
+                    <thead>
+                      <tr>
+                        <th scope="col">Review area</th>
+                        <th scope="col">What to do</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {section.items.map((item) => (
+                        <tr key={item.title}>
+                          <th scope="row">{item.title}</th>
+                          <td><Rich text={item.body} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <dl className="doc-dl">
+                  {section.items.map((item) => (
+                    <Fragment key={item.title}>
+                      <dt>{item.title}</dt>
+                      <dd>
+                        <Rich text={item.body} />
+                      </dd>
+                    </Fragment>
+                  ))}
+                </dl>
+              )
             ) : null}
           </Section>
         ))}

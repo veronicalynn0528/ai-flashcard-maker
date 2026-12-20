@@ -58,7 +58,9 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
             <p className="page-lede">{content.heroText ? <Rich text={content.heroText} /> : null}</p>
           </div>
         </Container>
-        <Container>
+        {/* On the page's shared left edge (120) like the band and the sections,
+            not the plain container's centred 156. */}
+        <Container className="ss-full">
           <section className="contact-panel" aria-labelledby="contact-panel-title">
             <h2 id="contact-panel-title">{writeCta?.label ?? t.contactSend}</h2>
             <ContactForm language={config.language} />
@@ -68,7 +70,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
           <Fragment key={section.id}>{renderSection(section)}</Fragment>
         ))}
         {backCta ? (
-          <Container>
+          <Container className="ss-full">
             <p className="page-end-links">
               <a href={backCta.href}>{backCta.label}</a>
             </p>

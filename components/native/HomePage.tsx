@@ -7,6 +7,19 @@ import FlashcardMaker from "./FlashcardMaker";
 import { Rich } from "./rich";
 import type { NativeRouteProps } from "./registry";
 
+// Long-form file guidance belongs with the page's questions, not in a run of
+// separate sections between the example and the visitor's next action. The
+// copy stays intact inside one labelled disclosure in the FAQ.
+const FILE_GUIDE_IDS = new Set([
+  "pdf-excerpt",
+  "pdf-checked-cards",
+  "pdf-excerpt-cta",
+  "pdf-requirements",
+  "notes-powerpoint",
+  "long-pdfs",
+  "pdf-faq",
+]);
+
 /**
  * The home, from its drawing: the first screen is the compact hero beside the
  * source-to-deck workbench (nothing between headline and tool); below it the
@@ -72,9 +85,32 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
     );
   };
 
+  const fileGuideSections = content.sections.filter((section) => FILE_GUIDE_IDS.has(section.id) && section.id !== "pdf-faq");
+  const fileQuestions = content.sections.find((section) => section.id === "pdf-faq");
+
   const faqBlock = (
     <Section id="faq" title={t.faqHeading}>
-      <FaqList items={content.faq ?? []} />
+      <FaqList items={content.faq ?? []}>
+        {fileQuestions ? (
+          <details id={fileQuestions.id} className="faq-item">
+            <summary>{fileQuestions.title}</summary>
+            <dl className="doc-dl file-guide">
+              {fileGuideSections.map((section) => (
+                <Fragment key={section.id}>
+                  <dt id={section.id}>{section.title}</dt>
+                  <dd><Rich text={section.body} /></dd>
+                </Fragment>
+              ))}
+              {fileQuestions.items?.map((item) => (
+                <Fragment key={item.title}>
+                  <dt>{item.title}</dt>
+                  <dd><Rich text={item.body} /></dd>
+                </Fragment>
+              ))}
+            </dl>
+          </details>
+        ) : null}
+      </FaqList>
     </Section>
   );
 
@@ -101,7 +137,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         {content.sections.map((section, index) => (
           <Fragment key={section.id}>
             {index === closingIndex ? faqBlock : null}
-            {renderSection(section)}
+            {FILE_GUIDE_IDS.has(section.id) ? null : renderSection(section)}
           </Fragment>
         ))}
         {closingIndex < 0 ? faqBlock : null}

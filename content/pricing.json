@@ -2,7 +2,7 @@
   "title": "AI Flashcard Maker Pricing – Free and Pro Plans",
   "description": "AI flashcard maker pricing in plain terms: the full tool is free on your own device, Pro is $5/month or $50/year for cloud generations, and a $2.99 credit pack never expires.",
   "h1": "AI Flashcard Maker pricing",
-  "heroText": "From the free tool at $0 to Pro at $5 a month or $50 a year, plus a $2.99 credit pack — choose the way to make flashcards that fits your study routine. [Try the free tool](/) before deciding.",
+  "heroText": "Choose the way to make flashcards that fits your study routine, from the complete free tool to paid cloud results. [Try the free tool](/) before deciding.",
   "ctas": [
     {
       "label": "Use the free tool",
@@ -26,7 +26,7 @@
         },
         {
           "title": "Pro — yearly billing",
-          "body": "Save 17% against monthly billing: $50 a year, billed yearly. Includes 380 cloud generations a month."
+          "body": "Save 17% against monthly billing: $50 a year, billed yearly. Includes the same monthly cloud allowance, which resets each month."
         },
         {
           "title": "Credit pack",
@@ -45,11 +45,11 @@
         },
         {
           "title": "Consider Pro when you",
-          "body": "generate from long PDFs or lecture slides often and want faster, stronger cloud results — $5 a month gives 380 cloud generations, or $50 a year works out cheaper."
+          "body": "generate from long PDFs or lecture slides often and want faster, stronger cloud results. Compare the monthly and yearly Pro options above; yearly billing works out cheaper."
         },
         {
           "title": "The credit pack when you",
-          "body": "want cloud results only occasionally: one payment of $2.99 for 95 cloud generations that never expire, with nothing to cancel."
+          "body": "want cloud results only occasionally: the one-off pack above never expires and has nothing to cancel."
         }
       ]
     },
@@ -118,7 +118,7 @@
   "faq": [
     {
       "question": "How much does AI Flashcard Maker cost?",
-      "answer": "Nothing to start: the complete tool is free on your own device. The paid options are for cloud generation — Pro at $5 a month, Pro yearly at $50 a year, or a one-off credit pack at $2.99 for 95 cloud generations that never expire."
+      "answer": "Nothing to start: the complete tool is free on your own device. The paid options are for cloud generation; the plan cards above list each current price, allowance and billing period."
     },
     {
       "question": "Is AI Flashcard Maker free without signing up?",
