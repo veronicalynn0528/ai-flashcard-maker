@@ -30,6 +30,32 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
         </Section>
       );
     }
+    if (s.id === "message-details" && s.items?.length) {
+      // The four "what to include" cases as a scannable table: what the message
+      // is about, and what to include, one row each.
+      return (
+        <Section id={s.id} title={s.title} lead={s.body ? <Rich text={s.body} /> : undefined}>
+          <div className="table-scroll">
+            <table className="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Writing about</th>
+                  <th scope="col">Include</th>
+                </tr>
+              </thead>
+              <tbody>
+                {s.items.map((item) => (
+                  <tr key={item.title}>
+                    <th scope="row">{item.title}</th>
+                    <td><Rich text={item.body} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Section>
+      );
+    }
     return (
       <Section id={s.id} title={s.title} lead={s.body ? <Rich text={s.body} /> : undefined}>
         {s.items?.length ? (

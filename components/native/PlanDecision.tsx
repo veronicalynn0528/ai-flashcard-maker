@@ -83,6 +83,39 @@ export function PlanDecision({
           </article>
         ))}
       </div>
+      <figure className="allowance-chart">
+        <figcaption>Cloud generations each option includes</figcaption>
+        <dl className="allowance-bars">
+          <div>
+            <dt>Free</dt>
+            <dd>
+              <span className="allowance-bar allowance-bar-free" style={{ inlineSize: "4%" }} aria-hidden="true"></span>
+              <span className="allowance-val">0 — generation runs on your device</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Pro monthly</dt>
+            <dd>
+              <span className="allowance-bar" style={{ inlineSize: "100%" }} aria-hidden="true"></span>
+              <span className="allowance-val">380 a month · $5</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Pro yearly</dt>
+            <dd>
+              <span className="allowance-bar" style={{ inlineSize: "100%" }} aria-hidden="true"></span>
+              <span className="allowance-val">380 a month · $50 a year</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Credit pack</dt>
+            <dd>
+              <span className="allowance-bar allowance-bar-pack" style={{ inlineSize: "25%" }} aria-hidden="true"></span>
+              <span className="allowance-val">95 once, never expire</span>
+            </dd>
+          </div>
+        </dl>
+      </figure>
     </div>
   );
 }

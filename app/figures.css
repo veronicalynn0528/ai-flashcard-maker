@@ -1,0 +1,189 @@
+/* Drawn anchors for the long reading runs (QA text-run / page-order findings):
+   each is a code-drawn diagram, table or the product's own result, in the site
+   palette. Layout and spacing use the layout kit's tokens; nothing here
+   overrides the shared rules. */
+
+/* Home — how one note becomes a checked card. */
+.card-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.7rem;
+  margin: 1.2rem 0 1.6rem;
+  max-inline-size: 880px;
+}
+.card-flow-step {
+  flex: 1 1 9rem;
+  display: grid;
+  place-items: center;
+  min-block-size: 5rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--line, #d8d2c4);
+  border-radius: 12px;
+  background: var(--surface, #ffffff);
+  box-shadow: 4px 4px 0 var(--line, #d8d2c4);
+  font-weight: 600;
+}
+.card-flow-step[data-step="checked"] {
+  border-color: var(--accent, #075e4b);
+  background: var(--accent-soft, #dcebe3);
+}
+.card-flow-arrow {
+  align-self: center;
+  color: var(--text-muted, #6b6459);
+  font-size: 1.35rem;
+}
+
+/* Home — the planned outcome figure (printed deck for the commute). */
+.outcome-figure {
+  margin: 1.2rem 0 0;
+  max-inline-size: 988px;
+}
+.outcome-figure img {
+  inline-size: 100%;
+  block-size: auto;
+  border: 2px solid var(--line, #d8d2c4);
+  border-radius: 12px;
+}
+.outcome-figure figcaption {
+  margin-block-start: 0.45rem;
+  color: var(--text-muted, #6b6459);
+  font-size: 0.9rem;
+}
+
+/* Pricing — the plans screen's drawn anchor: each option's cloud allowance. */
+.allowance-chart {
+  margin: 1.4rem 0 0;
+  max-inline-size: var(--ss-measure, 53ch);
+}
+.allowance-chart figcaption {
+  font-weight: 700;
+  margin-block-end: 0.6rem;
+}
+.allowance-bars {
+  margin: 0;
+  display: grid;
+  row-gap: 0.5rem;
+}
+.allowance-bars > div {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  column-gap: 0.9rem;
+  align-items: center;
+}
+.allowance-bars dt {
+  font-weight: 600;
+}
+.allowance-bars dd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.6rem;
+  min-inline-size: 0;
+  margin: 0;
+}
+.allowance-bar {
+  inline-size: 100%;
+  block-size: 0.75rem;
+  border-radius: 4px;
+  background: var(--accent, #075e4b);
+}
+.allowance-bar-pack {
+  background: var(--accent-soft, #dcebe3);
+  border: 1px solid var(--accent, #075e4b);
+}
+.allowance-bar-free {
+  background: transparent;
+  border: 2px dashed var(--accent, #075e4b);
+}
+.allowance-val {
+  color: var(--text-muted, #6b6459);
+  white-space: normal;
+}
+@media (max-width: 480px) {
+  .allowance-bars > div {
+    grid-template-columns: 1fr;
+    row-gap: 0.15rem;
+  }
+}
+
+/* Privacy — the two paths figure. */
+.dataflow {
+  margin: 1.2rem 0;
+  max-inline-size: 880px;
+}
+.dataflow-lanes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.dataflow-lane {
+  border: 2px solid var(--line, #d8d2c4);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  background: var(--surface, #ffffff);
+}
+.dataflow-lane[data-side="server"] {
+  border-color: var(--accent, #075e4b);
+  background: var(--accent-soft, #dcebe3);
+}
+.dataflow-lane h3 {
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+.dataflow-lane ul {
+  margin: 0;
+  padding-inline-start: 1.1rem;
+}
+.dataflow-lane li {
+  margin-block: 0.25rem;
+}
+.dataflow figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--text-muted, #6b6459);
+  font-size: 0.9rem;
+}
+@media (max-width: 640px) {
+  .dataflow-lanes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Privacy — the upload switch's two states, drawn. */
+.switch-strip {
+  margin: 1.2rem 0;
+  max-inline-size: 880px;
+}
+.switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-block-end: 0.6rem;
+}
+.switch-chip {
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  border: 2px solid var(--line, #d8d2c4);
+  border-radius: 999px;
+  background: var(--surface, #ffffff);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.switch-chip[data-state="on"] {
+  border-color: var(--accent, #075e4b);
+  background: var(--accent-soft, #dcebe3);
+}
+.switch-chip[data-state="off"] {
+  border-style: dashed;
+}
+.switch-line {
+  flex: 1 0 1.2rem;
+  block-size: 2px;
+  background: var(--line, #d8d2c4);
+}
+.switch-strip figcaption {
+  margin-block-start: 0.2rem;
+  color: var(--text-muted, #6b6459);
+  font-size: 0.9rem;
+}

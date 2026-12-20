@@ -10,8 +10,58 @@ import type { NativeRouteProps } from "./registry";
  * Contact and the home carry their own compositions; these four pages share
  * one honest document shape.
  */
-export function LegalDoc({ content, config }: NativeRouteProps) {
+/**
+ * The privacy page's one drawn anchor: which statements apply to which of the
+ * two paths, so the policy's longest stretch has something to land on.
+ */
+function DataFlowFigure() {
   return (
+    <figure className="dataflow">
+      <div className="dataflow-lanes">
+        <div className="dataflow-lane" data-side="device">
+          <h3>Your device</h3>
+          <ul>
+            <li>Pasted notes and the PDF file (free path)</li>
+            <li>Saved decks</li>
+            <li>On-device processing — uploads nothing</li>
+          </ul>
+        </div>
+        <div className="dataflow-lane" data-side="server">
+          <h3>The site’s server</h3>
+          <ul>
+            <li>Cloud generation input (kept at most 7 days)</li>
+            <li>Contact messages</li>
+            <li>Purchase records</li>
+          </ul>
+        </div>
+      </div>
+      <figcaption>The statements below say which path each one concerns.</figcaption>
+    </figure>
+  );
+}
+
+/** The upload-control switch's two states, drawn: what happens to a cloud file in each. */
+function RetentionStrip() {
+  return (
+    <figure className="switch-strip">
+      <div className="switch-row">
+        <span className="switch-chip" data-state="on">Switch on (default)</span>
+        <span className="switch-line" aria-hidden="true"></span>
+        <span className="switch-chip">Kept at most 7 days</span>
+        <span className="switch-line" aria-hidden="true"></span>
+        <span className="switch-chip">Deleted automatically, deletion checked</span>
+      </div>
+      <div className="switch-row">
+        <span className="switch-chip" data-state="off">Switch off</span>
+        <span className="switch-line" aria-hidden="true"></span>
+        <span className="switch-chip">Deleted as soon as the job finishes</span>
+      </div>
+      <figcaption>The two states of the switch beside the upload control.</figcaption>
+    </figure>
+  );
+}
+
+export function LegalDoc({ content, config }: NativeRouteProps) {  return (
     <>
       <SiteHeader config={config} />
       <main id="main">
@@ -24,6 +74,7 @@ export function LegalDoc({ content, config }: NativeRouteProps) {
         {content.sections.map((section) => (
           <Section key={section.id} id={section.id} title={section.title}>
             {section.body ? <p><Rich text={section.body} /></p> : null}
+            {section.id === "information-handled" ? <DataFlowFigure /> : section.id === "your-files" ? <RetentionStrip /> : null}
             {section.steps?.length ? (
               <ol className="doc-steps">
                 {section.steps.map((step) => (
@@ -34,13 +85,13 @@ export function LegalDoc({ content, config }: NativeRouteProps) {
               </ol>
             ) : null}
             {section.items?.length ? (
-              section.id === "checking-cards" ? (
+              section.id === "checking-cards" || section.id === "information-use" ? (
                 <div className="table-scroll">
                   <table className="compare-table" aria-labelledby={`${section.id}-title`}>
                     <thead>
                       <tr>
-                        <th scope="col">Review area</th>
-                        <th scope="col">What to do</th>
+                        <th scope="col">{section.id === "checking-cards" ? "Review area" : "Purpose"}</th>
+                        <th scope="col">{section.id === "checking-cards" ? "What to do" : "What it covers"}</th>
                       </tr>
                     </thead>
                     <tbody>

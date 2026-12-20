@@ -151,8 +151,24 @@ export default function PricingPage({ content, config, route }: NativeRouteProps
       );
     }
     if (s.id === "free-vs-paid") {
+      // The approved answer keeps every word but scans: its first sentence is
+      // the lead, the rest breaks into short paragraphs, then the when-to list.
+      const sentences = (s.body ?? "").split(/(?<=[.!?])\s+/);
+      const followParas: string[] = [];
+      let buffer: string[] = [];
+      for (const sentence of sentences.slice(1)) {
+        buffer.push(sentence);
+        if (buffer.length === 2) {
+          followParas.push(buffer.join(" "));
+          buffer = [];
+        }
+      }
+      if (buffer.length) followParas.push(buffer.join(" "));
       return (
-        <Section id="free-vs-paid" title={s.title} lead={s.body ? <Rich text={s.body} /> : undefined}>
+        <Section id="free-vs-paid" title={s.title} lead={sentences[0]}>
+          {followParas.map((para) => (
+            <p key={para.slice(0, 32)} className="prose-follow"><Rich text={para} /></p>
+          ))}
           {s.items?.length ? (
             <dl className="doc-dl">
               {s.items.map((item) => (

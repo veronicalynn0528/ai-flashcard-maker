@@ -67,6 +67,63 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         />
       );
     }
+    if (s.id === "examples") {
+      return (
+        <Section id="examples" title={s.title} lead={s.body ? <Rich text={s.body} /> : undefined}>
+          <figure
+            className="card-flow"
+            role="img"
+            aria-label="One note becomes a draft card, then a checked card: note, then draft card, then checked card with its source confirmed."
+          >
+            <div className="card-flow-step"><span>Note</span></div>
+            <span className="card-flow-arrow" aria-hidden="true">→</span>
+            <div className="card-flow-step"><span>Draft card</span></div>
+            <span className="card-flow-arrow" aria-hidden="true">→</span>
+            <div className="card-flow-step" data-step="checked"><span>Checked card ✓</span></div>
+          </figure>
+          {s.items?.length ? (
+            <Cards>
+              {s.items.map((item) => (
+                <article key={item.title} className="doc-card">
+                  <h3>{item.title}</h3>
+                  <p>
+                    <Rich text={item.body} />
+                  </p>
+                </article>
+              ))}
+            </Cards>
+          ) : null}
+        </Section>
+      );
+    }
+    if (s.id === "use-cases") {
+      return (
+        <Section id="use-cases" title={s.title} lead={s.body ? <Rich text={s.body} /> : undefined}>
+          {s.items?.length ? (
+            <Cards>
+              {s.items.map((item) => (
+                <article key={item.title} className="doc-card">
+                  <h3>{item.title}</h3>
+                  <p>
+                    <Rich text={item.body} />
+                  </p>
+                </article>
+              ))}
+            </Cards>
+          ) : null}
+          <figure className="outcome-figure">
+            <img
+              src="/images/printed-deck-commute.png"
+              alt="A printed sheet of eight checked flashcards with cut lines, beside one loose card showing its answer and source chip, next to a green study pouch."
+              width={1600}
+              height={1000}
+              loading="lazy"
+            />
+            <figcaption>A printed deck of checked cards, cut and packed for a commute.</figcaption>
+          </figure>
+        </Section>
+      );
+    }
     return (
       <Section id={s.id} title={s.title} lead={s.body ? <Rich text={s.body} /> : undefined}>
         {s.items?.length ? (

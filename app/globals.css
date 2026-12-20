@@ -37,12 +37,13 @@
 }
 @import "tailwindcss";
 @import "./frame-theme.css";
+@import "./figures.css";
 
 /* Reading measure: at 1rem Atkinson a ch is about 11.4px while average prose
-   characters run about 7.9px, so 61ch (≈695px) holds ~88 characters — inside
-   the 45–90 a line should keep. 80ch would hold well over 100. */
+   characters run about 7.9px, so 53ch (≈617px) holds ~73 characters — inside
+   the 45–75 a line should keep (61ch measured ~79–88 on the built pages). */
 :root:root {
-  --ss-measure: 61ch;
+  --ss-measure: 53ch;
 }
 
 :root {
@@ -1372,19 +1373,21 @@ p {
 }
 
 .page-head h1 {
-  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  /* Display scale from the layout kit so the h1 clearly leads its 23px lede. */
+  font-size: var(--step-5);
   font-weight: 800;
   margin: 0 0 0.8rem;
 }
 
 .page-head .page-lede {
   color: var(--text-muted);
-  max-width: 58ch;
+  max-inline-size: var(--ss-measure);
   margin: 0;
+  text-wrap: balance;
 }
 
 .prose {
-  max-width: 72ch;
+  max-inline-size: var(--ss-measure);
 }
 
 .prose h2 {
@@ -1589,20 +1592,27 @@ p {
   background: var(--text);
 }
 
+.ss-head .ss-lead.lead {
+  /* Section leads share the page's reading measure and break between
+     phrases, so no lead ends on a one-word last line. */
+  max-inline-size: var(--ss-measure);
+  text-wrap: balance;
+}
+
 .ss-closing.closing-band h2 {
   color: var(--background);
 }
 
 .ss-closing.closing-band .ss-lead {
   color: rgba(242, 201, 76, 0.85);
-  max-width: 52ch;
+  max-inline-size: var(--ss-measure);
 }
 
 .doc-dl {
   display: grid;
   gap: 1.05rem;
   margin: 0.9rem 0 0;
-  max-width: 72ch;
+  max-inline-size: var(--ss-measure);
 }
 
 .doc-dl dt {
@@ -1616,15 +1626,45 @@ p {
 
 .doc-steps {
   margin: 0.9rem 0 0;
-  padding-left: 1.35rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: doc-step;
   display: grid;
   gap: 0.8rem;
-  max-width: 72ch;
+  max-inline-size: var(--ss-measure);
 }
 
-.doc-steps li::marker {
+/* Each step becomes a numbered card: the bold lead phrase reads as a row
+   label, so three long steps scan instead of running as a wall of text. */
+.doc-steps li {
+  counter-increment: doc-step;
+  position: relative;
+  background: var(--surface);
+  border: 2px solid var(--text);
+  border-radius: var(--radius);
+  padding: 0.9rem 1rem 0.9rem 3.1rem;
+}
+
+.doc-steps li::before {
+  content: counter(doc-step);
+  position: absolute;
+  left: 0.85rem;
+  top: 0.95rem;
+  width: 1.55rem;
+  height: 1.55rem;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 999px;
+  font-family: var(--heading-font);
   font-weight: 800;
-  color: var(--accent-ink);
+  font-size: 0.9rem;
+}
+
+.doc-steps li strong {
+  display: block;
+  margin-bottom: 0.15rem;
 }
 
 .contact-panel {
