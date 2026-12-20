@@ -75,6 +75,27 @@ class PageLimitError extends Error {
 const fill = (template: string, vars: Record<string, string>): string =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => vars[key] ?? "");
 
+// A model fetch or an inference batch that stalls (blocked network, a proxy
+// worker that never answers) must never hold the run: race it against a
+// timeout so the cue-reader fallback finishes the deck instead.
+const MODEL_LOAD_TIMEOUT_MS = 30_000;
+const MODEL_CALL_TIMEOUT_MS = 40_000;
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("model-timeout")), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (err) => {
+        clearTimeout(timer);
+        reject(err);
+      },
+    );
+  });
+}
+
 function formatBytes(bytes: number): string {
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
@@ -416,12 +437,15 @@ export default function FlashcardMaker({ language }: { language: string }) {
         setProgress(12);
         setDetail(t.stageModelDownload);
         try {
-          generator = await ensureGenerator((p) => {
-            if (p.total > 0) {
-              setProgress(12 + Math.round((p.loaded / p.total) * 34));
-              setDetail(`${t.stageModelDownload} · ${Math.round(p.loaded / 1_000_000)} / ${Math.round(p.total / 1_000_000)} MB`);
-            }
-          });
+          generator = await withTimeout(
+            ensureGenerator((p) => {
+              if (p.total > 0) {
+                setProgress(12 + Math.round((p.loaded / p.total) * 34));
+                setDetail(`${t.stageModelDownload} · ${Math.round(p.loaded / 1_000_000)} / ${Math.round(p.total / 1_000_000)} MB`);
+              }
+            }),
+            MODEL_LOAD_TIMEOUT_MS,
+          );
           generatorCache = generator;
         } catch {
           generatorFailed = true;
@@ -451,12 +475,15 @@ export default function FlashcardMaker({ language }: { language: string }) {
         if (generator) {
           try {
             const { system, user } = buildCardPrompt(batches[i], 2);
-            const output = await generator(
-              [
-                { role: "system", content: system },
-                { role: "user", content: user },
-              ],
-              { max_new_tokens: 280, do_sample: false },
+            const output = await withTimeout(
+              generator(
+                [
+                  { role: "system", content: system },
+                  { role: "user", content: user },
+                ],
+                { max_new_tokens: 280, do_sample: false },
+              ),
+              MODEL_CALL_TIMEOUT_MS,
             );
             const parsed = parseModelCards(assistantText(output));
             for (const draft of parsed) {
