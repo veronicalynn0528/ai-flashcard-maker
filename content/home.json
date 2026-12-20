@@ -63,6 +63,21 @@
       ]
     },
     {
+      "id": "pdf-excerpt",
+      "title": "A real PDF excerpt, before the cards are made",
+      "body": "Copied straight from a text-based PDF page, this is the source material for a pdf to flashcards ai workflow: “Cellular respiration converts the chemical energy in glucose into ATP. Glycolysis, the first stage, occurs in the cytoplasm and yields two molecules of ATP per glucose molecule.”"
+    },
+    {
+      "id": "pdf-checked-cards",
+      "title": "Three checked cards from that excerpt, each with a source link",
+      "body": "Three checked cards show how notes to flashcards ai stays tied to the source. Q&A card — Front: Where does glycolysis take place? Back: In the cytoplasm. Source: excerpt, sentence 2. Q&A card — Front: How many ATP does glycolysis yield per glucose? Back: Two. Source: excerpt, sentence 2. Key-term card — Front: Cellular respiration. Back: The process that converts the chemical energy in glucose into ATP. Source: excerpt, sentence 1."
+    },
+    {
+      "id": "pdf-excerpt-cta",
+      "title": "Turn this excerpt into a deck right now",
+      "body": "Paste a PDF page or notes like this above and the tool drafts editable, source-linked flashcards on your device — check them, then keep the deck."
+    },
+    {
       "id": "pdf-requirements",
       "title": "Which PDFs an AI flashcard maker can read: text, not scans",
       "body": "The tool reads PDFs whose words can be selected in a PDF viewer. That covers text exported from a word processor, slides saved as PDF, downloaded papers and most study guides. A page that is only a picture — a scan or a photograph of notes — has no selectable words, so there is nothing for the tool to read."

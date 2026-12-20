@@ -827,6 +827,7 @@
     }
   ],
   "footerNote": "AI Flashcard Maker is independent of Anki and other brands mentioned. Generated cards need checking; no study outcome is guaranteed.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -834,6 +835,5 @@
       "google_sign_in",
       "payment_platform"
     ]
-  },
-  "attribution": false
+  }
 }
